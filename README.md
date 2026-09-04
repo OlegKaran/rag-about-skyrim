@@ -1,0 +1,127 @@
+# 🏛️ RAG-ассистент по The Elder Scrolls
+
+Чат-система вопрос-ответ по The Elder Scrolls на статьях **UESP.net** (Unofficial Elder Scrolls Pages). Классический RAG-пайплайн: ретрив кандидатов → реранк кросс-энкодером → генерация ответа локальной LLM, с показом источников и их скоров прямо в интерфейсе.
+
+---
+
+## 📋 Содержание
+
+- [Как устроен пайплайн](#-как-устроен-пайплайн)
+- [Оценка качества (RAGAS)](#-оценка-качества-ragas)
+- [Структура проекта](#-структура-проекта)
+- [Известные ограничения / TODO](#️-известные-ограничения--todo)
+- [Запуск](#-запуск)
+- [Стек технологий](#-стек-технологий)
+
+---
+
+## 🧩 Как устроен пайплайн
+
+1. **Данные** — экспорт статей UESP.net в JSONL: `{"metadata": {...}, "clean_text": {"Раздел": "текст", ...}}`. Каждый раздел статьи становится отдельным документом с метаданными (заголовок статьи, раздел).
+2. **Чанкинг** — `RecursiveCharacterTextSplitter`, финальные параметры **`chunk_size=1024`, `chunk_overlap=124`**.
+3. **Эмбеддинги** — `BAAI/bge-m3` (многоязычная модель для работы с русскими вопросами и англоязычным текстом).
+4. **Векторное хранилище** — Qdrant Cloud.
+5. **Ретрив** — top-K similarity search по эмбеддингам.
+6. **Реранк** — кросс-энкодер `BAAI/bge-reranker-v2-m3` пересортировывает кандидатов, в промпт уходят top-N лучших.
+7. **Генерация** — через **Ollama** моделью `qwen2.5:14b`
+8. **Интерфейс** — Gradio-чат с гиперпараметрами и блоком источников под каждым ответом.
+
+---
+
+## 📊 Оценка качества (RAGAS)
+
+Качество ретрива мерили метриками **RAGAS**: `context_precision` и `context_recall`, judge-LLM — Qwen2.5:14b.
+
+Использовались **два независимых golden-сета**: один сгенерирован через RAGAS (с помощью графа знаний и эволюции вопросов), второй через Claude, для более устойчивой оценки.
+
+### Подбор гиперпараметров
+
+Без реранкера лучший результат при chunk_size=1024, overlap_size=124.
+Дальше тестировали реранкер:
+
+| Golden-сет | retrieve_k | top_n | precision | recall |
+| ---------- | ---------- | ----- | --------- | ------ |
+| RAGAS      | 20         | 3     | 0.521     | 0.734  |
+| RAGAS      | 20         | 5     | 0.534     | 0.721  |
+| Claude     | 10         | 5     | 0.442     | 0.771  |
+| Claude     | 10         | 7     | 0.438     | 0.708  |
+
+
+---
+
+## 📁 Структура проекта
+
+| Файл                     | Роль                                                                                                                                                                                                                                                                                |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rag_core.py`            | Ядро пайплайна: `RerankingRetriever` (Qdrant + bge-m3 + bge-reranker-v2-m3) и `RAGPipeline` (ретрив + генерация через Ollama). Импортируется в `app.py`.                                                                                                                            |
+| `app.py`                 | Gradio-приложение — основная точка входа для локального запуска (`python app.py`).                                                                                                                                                                                                  |
+| `data_to_db.py`          | Скрипт ингеста: читает исходный JSONL, чанкует, эмбеддит через bge-m3, загружает в коллекцию `oblivion_lore` в Qdrant Cloud. По сути это `ingest.py`, на который ссылается докстринг в `app.py` — стоит либо переименовать файл, либо поправить докстринг.                          |
+| `gradio.ipynb`           | **Не альтернативный интерфейс**, а launcher-ноутбук для запуска `app.py` на Kaggle (бесплатные GPU): подтягивает секреты из Kaggle Secrets, копирует `rag_core.py`/`app.py` из датасета, поднимает Ollama на GPU 0, включает публичную ссылку (`share=True`) и стартует приложение. |
+| `golden_set_generate.py` | Генерирует синтетический golden-сет вопрос-ответ через `RAGAS TestsetGenerator` по случайным чанкам корпуса.                                                                                                                                                                        |
+| `eval_data_generate.py`  | Подбор `chunk_size`/`chunk_overlap` без реранкера через RAGAS (`context_precision`/`context_recall`). Текущий `param_grid` в файле сужен до одной, уже победившей комбинации — это остаток после более широкого перебора (результаты которого — в таблице выше), а не баг.          |
+| `eval_rerank_t4x2.ipynb` | Второй этап тюнинга — тот же принцип, но для параметров реранкера (`retrieve_k`, `top_n`) поверх уже готовой облачной коллекции. Заточен под Kaggle с 2×T4 (эмбеддинги/реранкер — на `cuda:1`, Ollama — на `cuda:0`, чтобы не конкурировать за память).                             |
+
+
+---
+
+## 🚀 Запуск
+
+**1. Зависимости**
+
+```bash
+pip install gradio langchain-core langchain-qdrant langchain-ollama langchain-text-splitters \
+            langchain-community sentence-transformers python-dotenv torch ragas datasets pandas
+```
+
+**2. Ollama (локальная генерация)**
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+ollama serve
+ollama pull qwen2.5-coder:7b
+```
+
+**3. Данные и Qdrant**
+
+Подготовьте JSONL с данными в формате `{"metadata": {...}, "clean_text": {"Раздел": "текст"}}` и положите в `rag_data/Oblivion_Cleaned-2.jsonl`, затем один раз залейте его в Qdrant Cloud:
+
+```bash
+python data_to_db.py
+```
+
+**4. Конфигурация**
+
+Создайте `.env` в корне проекта:
+
+```env
+QDRANT_URL=...
+QDRANT_API_KEY=...
+COLLECTION_NAME=oblivion_lore
+EMBEDDING_MODEL_NAME=BAAI/bge-m3
+CROSS_ENCODER_MODEL_NAME=BAAI/bge-reranker-v2-m3
+OLLAMA_MODEL=qwen2.5-coder:7b
+OLLAMA_BASE_URL=http://localhost:11434
+RETRIEVE_K=10
+RERANK_TOP_N=5
+```
+
+**5. Запуск приложения**
+
+```bash
+python app.py
+```
+
+Интерфейс поднимется на **http://localhost:7860**.
+
+---
+
+## 🛠 Стек технологий
+
+- **Оркестрация RAG:** LangChain (`langchain-core`, `langchain-qdrant`, `langchain-ollama`, `langchain-text-splitters`)
+- **Эмбеддинги:** `sentence-transformers`, `BAAI/bge-m3`
+- **Реранкер:** cross-encoder `BAAI/bge-reranker-v2-m3`
+- **Векторная БД:** Qdrant (Cloud)
+- **Инференс LLM:** Ollama (`qwen2.5-coder` / `gemma3`, локально или на Kaggle GPU)
+- **Интерфейс:** Gradio
+- **Оценка качества:** RAGAS (`context_precision`, `context_recall`), `TestsetGenerator` для синтетического golden-сета
+- **Данные:** UESP.net (Unofficial Elder Scrolls Pages), формат JSONL
