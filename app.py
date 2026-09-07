@@ -1,18 +1,3 @@
-"""
-app.py
-------
-Gradio-интерфейс для RAG-системы по лору Oblivion (UESP.net).
-
-Запуск:
-    python app.py
-
-Перед первым запуском:
-1. Скопируй .env.example в .env и заполни QDRANT_URL / QDRANT_API_KEY.
-2. Убедись, что коллекция в Qdrant уже создана (см. ingest.py, если ещё нет).
-3. Убедись, что Ollama запущена и модель скачана:
-       ollama pull qwen2.5-coder:7b
-"""
-
 import traceback
 from typing import List, Tuple
 
@@ -29,9 +14,6 @@ EXAMPLE_QUESTIONS = [
 
 
 def load_pipeline():
-    """Загружает пайплайн один раз при старте приложения.
-    Если что-то не настроено (.env, Ollama, Qdrant) — приложение всё равно
-    запустится, но покажет понятную ошибку в интерфейсе вместо падения."""
     try:
         retriever = RerankingRetriever()
         return RAGPipeline(retriever=retriever), None
@@ -145,10 +127,8 @@ with gr.Blocks(title="Oblivion Lore Assistant") as demo:
 
 
 if __name__ == "__main__":
-    # queue() нужен, чтобы запросы к LLM не блокировали друг друга намертво
-    # при нескольких одновременных пользователях.
     demo.queue().launch(
-        server_name="0.0.0.0",  # доступно не только с localhost (важно для деплоя на сервере/в Docker)
+        server_name="0.0.0.0", 
         server_port=7860,
-        share=False,  # поставь True, если хочешь временную публичную ссылку через Gradio
+        share=False,
     )
