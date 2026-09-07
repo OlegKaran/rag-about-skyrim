@@ -30,14 +30,14 @@
 
 ## 📊 Оценка качества (RAGAS)
 
-Качество ретрива мерили метриками **RAGAS**: `context_precision` и `context_recall`, judge-LLM — Qwen2.5:14b.
+Качество ретрива мерили метриками из **RAGAS**: `context_precision` и `context_recall`, в качестве judge-LLM использовалась Qwen2.5:14b.
 
 Использовались **два независимых golden-сета**: один сгенерирован через RAGAS (с помощью графа знаний и эволюции вопросов), второй через Claude, для более устойчивой оценки.
 
 ### Подбор гиперпараметров
 
-Без реранкера лучший результат при chunk_size=1024, overlap_size=124.
-Дальше тестировали реранкер:
+Для начала был произведен обычный перебор гиперпараметров чанкинга по сетке: лучший результат показали chunk_size=1024, overlap_size=124.
+Дальше тестировали с реранкером и подбирали разные top-k и top-n:
 
 | Golden-сет | retrieve_k | top_n | precision | recall |
 | ---------- | ---------- | ----- | --------- | ------ |
@@ -54,12 +54,12 @@
 | Файл                     | Роль                                                                                                                                                                                                                                                                                |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `rag_core.py`            | Ядро пайплайна: `RerankingRetriever` (Qdrant + bge-m3 + bge-reranker-v2-m3) и `RAGPipeline` (ретрив + генерация через Ollama). Импортируется в `app.py`.                                                                                                                            |
-| `app.py`                 | Gradio-приложение — основная точка входа для локального запуска (`python app.py`).                                                                                                                                                                                                  |
-| `data_to_db.py`          | Скрипт ингеста: читает исходный JSONL, чанкует, эмбеддит через bge-m3, загружает в коллекцию `oblivion_lore` в Qdrant Cloud. По сути это `ingest.py`, на который ссылается докстринг в `app.py` — стоит либо переименовать файл, либо поправить докстринг.                          |
-| `gradio.ipynb`           | **Не альтернативный интерфейс**, а launcher-ноутбук для запуска `app.py` на Kaggle (бесплатные GPU): подтягивает секреты из Kaggle Secrets, копирует `rag_core.py`/`app.py` из датасета, поднимает Ollama на GPU 0, включает публичную ссылку (`share=True`) и стартует приложение. |
+| `app.py`                 | Gradio-приложение для тестирования веб-интерфейса.                                                                                                                                                                                                  |
+| `data_to_db.py`          | Основной пайплайн выгрузки чанков в виде векторов: читает исходный JSONL, разбивает на чанки, эмбеддит через bge-m3, загружает в коллекцию `oblivion_lore` в Qdrant Cloud.                          |
+| `gradio.ipynb`           | Ноутбук для запуска `app.py` на Kaggle, чтобы увеличить скорость генерации за счет бесплатных GPU: поднимает Ollama на GPU, включает публичную ссылку (`share=True`) и стартует приложение. |
 | `golden_set_generate.py` | Генерирует синтетический golden-сет вопрос-ответ через `RAGAS TestsetGenerator` по случайным чанкам корпуса.                                                                                                                                                                        |
-| `eval_data_generate.py`  | Подбор `chunk_size`/`chunk_overlap` без реранкера через RAGAS (`context_precision`/`context_recall`). Текущий `param_grid` в файле сужен до одной, уже победившей комбинации — это остаток после более широкого перебора (результаты которого — в таблице выше), а не баг.          |
-| `eval_rerank_t4x2.ipynb` | Второй этап тюнинга — тот же принцип, но для параметров реранкера (`retrieve_k`, `top_n`) поверх уже готовой облачной коллекции. Заточен под Kaggle с 2×T4 (эмбеддинги/реранкер — на `cuda:1`, Ollama — на `cuda:0`, чтобы не конкурировать за память).                             |
+| `eval_data_generate.py`  | Подбор `chunk_size`/`chunk_overlap` без реранкера через RAGAS (`context_precision`/`context_recall`).        |
+| `eval_rerank_t4x2.ipynb` | Второй этап тюнинга (с реранкером) для параметров реранкера (`retrieve_k`, `top_n`).                            |
 
 
 ---
@@ -120,8 +120,8 @@ python app.py
 - **Оркестрация RAG:** LangChain (`langchain-core`, `langchain-qdrant`, `langchain-ollama`, `langchain-text-splitters`)
 - **Эмбеддинги:** `sentence-transformers`, `BAAI/bge-m3`
 - **Реранкер:** cross-encoder `BAAI/bge-reranker-v2-m3`
-- **Векторная БД:** Qdrant (Cloud)
-- **Инференс LLM:** Ollama (`qwen2.5-coder` / `gemma3`, локально или на Kaggle GPU)
+- **Векторная БД:** Qdrant Cloud
+- **Инференс LLM:** Ollama
 - **Интерфейс:** Gradio
-- **Оценка качества:** RAGAS (`context_precision`, `context_recall`), `TestsetGenerator` для синтетического golden-сета
+- **Оценка качества:** RAGAS (`context_precision`, `context_recall`)
 - **Данные:** UESP.net (Unofficial Elder Scrolls Pages), формат JSONL
