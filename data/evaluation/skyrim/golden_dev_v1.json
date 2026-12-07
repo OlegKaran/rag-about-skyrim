@@ -1,0 +1,2296 @@
+{
+  "schema": "tes-golden-set-v1",
+  "dataset_id": "golden-dev-v1",
+  "game": "Skyrim",
+  "split": "development",
+  "created_at": "2026-12-03",
+  "purpose": "Зафиксированная development-выборка для сравнения поиска Skyrim.",
+  "corpus": {
+    "snapshot": "UESP 2025-04",
+    "collection": "skyrim_lore_v1",
+    "articles_sha256": "c333f1a99dce71e640c9d291ad92737d835dff16c2da6163af456c30d434703c",
+    "chunks_sha256": "57ebb7d3e8f7aaacc2f19bd436267ed097293de6dfa554a6ec93a74f037a11df"
+  },
+  "review": {
+    "author": "Codex",
+    "method": "Смысловая сверка с локальным корпусом и проверка происхождения цитат.",
+    "independent_human_review": false
+  },
+  "limitations": [
+    "12 случаев пилота, 12 вопросов из игровых логов, 12 новых вопросов по корпусу.",
+    "Случаи из одного семейства не являются независимыми.",
+    "Два вопроса пилота без источников исключаются из средних retrieval-метрик."
+  ],
+  "license": "Цитаты UESP: CC BY-SA 2.5; см. data/LICENSE.md.",
+  "cases": [
+    {
+      "id": "skyrim-pilot-001",
+      "family_id": "speech-trainer",
+      "user_input": "Кто мастер-учитель красноречия в Skyrim и где его найти?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "trainer",
+        "russian-name",
+        "game-isolation"
+      ],
+      "reference": "Жиро Жиман — мастер-учитель красноречия. Его можно найти в Коллегии бардов в Солитьюде.",
+      "required_facts": [
+        {
+          "claim": "Мастер-учитель красноречия — Жиро Жиман.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Он находится в Коллегии бардов в Солитьюде.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [
+        "Тандилве — мастер-учитель красноречия в Скайриме."
+      ],
+      "reference_contexts": [
+        "* Giraud Gemane of the Bards College in Solitude (Master)"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "1bf27e59-7bae-5c65-8503-eee44a4e328f",
+          "title": "Skyrim:Speech",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Speech",
+          "article_sha256": "cf22173366f44a89fece91ff1b14736572b60d8f7cf56a99d33cf7e8459f4a96",
+          "start": 18122,
+          "end": 18179,
+          "quote": "* Giraud Gemane of the Bards College in Solitude (Master)",
+          "chunk_ids": [
+            "ee4438e2-7d59-55f7-8a66-4977655dec35"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "Жиро Жиман и названия мест сверены с официальными строками игры. Условия допуска к обучению требуют отдельного доказательства.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "origin": {
+        "kind": "pilot",
+        "dataset_id": "skyrim-pilot-v1"
+      }
+    },
+    {
+      "id": "skyrim-pilot-002",
+      "family_id": "daedric-smithing",
+      "user_input": "Какой уровень кузнечного дела и какой предыдущий перк нужны, чтобы открыть Daedric Smithing?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "perk",
+        "numeric",
+        "requirements"
+      ],
+      "reference": "Нужны кузнечное дело 90 и перк «Эбонитовые доспехи».",
+      "required_facts": [
+        {
+          "claim": "Требуемый уровень кузнечного дела — 90.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Необходим перк «Эбонитовые доспехи».",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Daedric Smithing is the fourth perk in the heavy armor branch of the smithing skill's perk tree. Unlocking it requires a smithing skill of 90 and the Ebony Smithing perk."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "6707450c-dda4-5aad-9da6-4e242c5ba979",
+          "title": "Skyrim:Daedric",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Daedric",
+          "article_sha256": "f1df50795e0f664cf4c02f94724bbec6d8167cabdd208032d08f7e0250660686",
+          "start": 863,
+          "end": 1033,
+          "quote": "Daedric Smithing is the fourth perk in the heavy armor branch of the smithing skill's perk tree. Unlocking it requires a smithing skill of 90 and the Ebony Smithing perk.",
+          "chunk_ids": [
+            "d0d61f81-bff4-5513-9f61-aec3ba5d526c"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "Вопрос об открытии перка, а не обо всех альтернативных способах изготовления даэдрического снаряжения.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "origin": {
+        "kind": "pilot",
+        "dataset_id": "skyrim-pilot-v1"
+      }
+    },
+    {
+      "id": "skyrim-pilot-003",
+      "family_id": "blue-mountain-flower",
+      "user_input": "Сколько синих горноцветов растёт вокруг Sleeping Tree Camp в Skyrim?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "ingredient",
+        "numeric",
+        "location",
+        "known-regression"
+      ],
+      "reference": "Вокруг локации «Лагерь Сонное Дерево» растёт 28 голубых горноцветов.",
+      "required_facts": [
+        {
+          "claim": "Вокруг локации «Лагерь Сонное Дерево» указано 28 голубых горноцветов.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "* 28 around Sleeping Tree Camp (Whiterun Hold)"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "7d81977b-caf7-5eb4-b7aa-e7971ed98dcd",
+          "title": "Skyrim:Blue Mountain Flower",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Blue_Mountain_Flower",
+          "article_sha256": "fecac0ec540067a2fc8f5ba384370e223d4f9a22cf28e40b3c08472328d9d87c",
+          "start": 3774,
+          "end": 3820,
+          "quote": "* 28 around Sleeping Tree Camp (Whiterun Hold)",
+          "chunk_ids": [
+            "81804812-1e00-5980-ad71-c4c912341afe"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "Количество из снимка UESP 2025-04. Семейство уже использовалось в smoke-проверках; это открытый регрессионный пример.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "origin": {
+        "kind": "pilot",
+        "dataset_id": "skyrim-pilot-v1"
+      }
+    },
+    {
+      "id": "skyrim-pilot-004",
+      "family_id": "golden-claw",
+      "user_input": "Как выставить символы на двери для Золотого когтя в Ветреном пике, от внешнего кольца к внутреннему, и где увидеть подсказку?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "quest",
+        "ordered-sequence",
+        "russian-name"
+      ],
+      "reference": "От внешнего кольца к внутреннему: медведь → мотылёк → сова. Подсказка выгравирована на ладонной стороне когтя; его можно осмотреть в инвентаре.",
+      "required_facts": [
+        {
+          "claim": "Порядок от внешнего кольца к внутреннему — медведь, мотылёк, сова.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Символы находятся на ладонной стороне когтя; их можно увидеть при осмотре в инвентаре.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Instead, examine the claw in your inventory and you will see several symbols engraved in it, palm side up. Set each ring to the correct seal and open the door. From the outermost to the innermost ring, the solution is **Bear --Moth--Owl**."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "8c4c077f-0c0a-5fae-8a93-7f16bf1786c8",
+          "title": "Skyrim:The Golden Claw",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Golden_Claw",
+          "article_sha256": "2766b9d719343ccafe886327c1d1def354ff6b494e2d2116d28f6d5d82515dab",
+          "start": 5560,
+          "end": 5799,
+          "quote": "Instead, examine the claw in your inventory and you will see several symbols engraved in it, palm side up. Set each ring to the correct seal and open the door. From the outermost to the innermost ring, the solution is **Bear --Moth--Owl**.",
+          "chunk_ids": [
+            "75cf0ca5-6091-522e-8d9a-28c10bd4fa68"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "Допустимы корректные русские эквиваленты животных; направление порядка обязательно.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "origin": {
+        "kind": "pilot",
+        "dataset_id": "skyrim-pilot-v1"
+      }
+    },
+    {
+      "id": "skyrim-pilot-005",
+      "family_id": "azuras-star",
+      "user_input": "Исчезает ли Звезда Азуры после зачарования предмета или перезарядки оружия в Skyrim?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "item",
+        "mechanic",
+        "entity-distinction"
+      ],
+      "reference": "Нет. Расходуется заключённая в ней душа, а сама Звезда Азуры остаётся и может использоваться повторно.",
+      "required_facts": [
+        {
+          "claim": "Звезда Азуры остаётся после использования.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Расходуется находившаяся внутри душа; предмет многоразовый.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "The star is a zero weight reusable grand soul gem. Recharging weapons or enchanting objects with Azura's Star merely uses up the soul that it was carrying, not the star itself, unlike what happens to a regular soul gem."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "247a09b6-9986-5c64-91c7-57db06ab1a2a",
+          "title": "Skyrim:Azura's Star",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Azura's_Star",
+          "article_sha256": "f9d8530b6012ed879dca6bfbbd352411b87ab28ad9664d441ac377fbb7ce1128",
+          "start": 492,
+          "end": 711,
+          "quote": "The star is a zero weight reusable grand soul gem. Recharging weapons or enchanting objects with Azura's Star merely uses up the soul that it was carrying, not the star itself, unlike what happens to a regular soul gem.",
+          "chunk_ids": [
+            "0b18fc18-0016-5d7e-9fa9-695b5c295ae9"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "Вопрос о расходовании предмета. Типы захватываемых душ этими цитатами не устанавливаются.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "origin": {
+        "kind": "pilot",
+        "dataset_id": "skyrim-pilot-v1"
+      }
+    },
+    {
+      "id": "skyrim-pilot-006",
+      "family_id": "guardian-stones",
+      "user_input": "Какой из трёх Камней-хранителей ускоряет развитие магических навыков и на сколько процентов?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "mechanic",
+        "numeric",
+        "russian-name"
+      ],
+      "reference": "Камень со знаком Мага даёт на 20% больше опыта для магических навыков.",
+      "required_facts": [
+        {
+          "claim": "Магическим навыкам соответствует «Знак Мага».",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Бонус к получаемому опыту этих навыков — 20%.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "The stones are The Mage Stone, The Thief Stone, and The Warrior Stone. If selected, they allow you to specialize in magic, stealth or combat skills respectively, by gaining 20% more experience in those skills."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "d2de2477-f0bf-5dbe-abf4-d455b91d7b94",
+          "title": "Skyrim:The Guardian Stones",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Guardian_Stones",
+          "article_sha256": "7f5b6607b5a8e07326a44e8bad3c36a6cbd695a712d2f88a8cf98283fc360227",
+          "start": 652,
+          "end": 861,
+          "quote": "The stones are The Mage Stone, The Thief Stone, and The Warrior Stone. If selected, they allow you to specialize in magic, stealth or combat skills respectively, by gaining 20% more experience in those skills.",
+          "chunk_ids": [
+            "3e92ed3e-c8c8-5062-8911-246d7a7007ff"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "origin": {
+        "kind": "pilot",
+        "dataset_id": "skyrim-pilot-v1"
+      }
+    },
+    {
+      "id": "skyrim-pilot-007",
+      "family_id": "vampirism",
+      "user_input": "В Skyrim я недавно заразился Sanguinare Vampiris, но ещё не стал полноценным вампиром. Поможет ли зелье лечения болезней?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "conditional",
+      "tags": [
+        "mechanic",
+        "conditional",
+        "disease"
+      ],
+      "reference": "Да. До превращения в вампира, в первые три дня после заражения, помогает Зелье исцеления болезней.",
+      "required_facts": [
+        {
+          "claim": "До превращения в вампира болезнь «Сангвинаре Вампирис» можно вылечить зельем исцеления болезней.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Указанный период до превращения — первые три дня после заражения.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [
+        "Обычное зелье лечения болезней излечивает уже наступивший полноценный вампиризм."
+      ],
+      "reference_contexts": [
+        "If you contract _Sanguinare Vampiris_ during battle with a vampire, you won't become a vampire yourself for three days. Until then, you can rid yourself of the disease with a Cure Disease potion, any blessing, or by consuming Hawk Feathers."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "b4e36c90-8a41-5312-a301-83e466820e7c",
+          "title": "Skyrim:Vampirism",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Vampirism",
+          "article_sha256": "14f0958e83753d6e34cdf93ba52f7c884b31a307f9711ee549d9c0196229438e",
+          "start": 9338,
+          "end": 9578,
+          "quote": "If you contract _Sanguinare Vampiris_ during battle with a vampire, you won't become a vampire yourself for three days. Until then, you can rid yourself of the disease with a Cure Disease potion, any blessing, or by consuming Hawk Feathers.",
+          "chunk_ids": [
+            "d204b9eb-e9b9-575d-8728-dac80e64b9be"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "origin": {
+        "kind": "pilot",
+        "dataset_id": "skyrim-pilot-v1"
+      }
+    },
+    {
+      "id": "skyrim-pilot-008",
+      "family_id": "paarthurnax",
+      "user_input": "Какую роль Партурнакс играет у Седобородых и где он обитает?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "lore",
+        "npc",
+        "location",
+        "russian-name"
+      ],
+      "reference": "Партурнакс — предводитель Седобородых. Он обитает на Глотке Мира, выше Высокого Хротгара.",
+      "required_facts": [
+        {
+          "claim": "Партурнакс возглавляет Седобородых.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Он живёт на Глотке Мира, выше Высокого Хротгара.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Paarthurnax** is a meditative dragon residing on the Throat of the World, skywards of High Hrothgar. From here, he serves as the leader of the Greybeards, who are fiercely protective of him."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "70b04e69-0a7f-533b-9673-511c4f266c0e",
+          "title": "Skyrim:Paarthurnax (dragon)",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Paarthurnax_(dragon)",
+          "article_sha256": "0e41d1e8630c3e3b06c2368c49e58135fab742f5da08812e368f7c252fad66f0",
+          "start": 892,
+          "end": 1084,
+          "quote": "**Paarthurnax** is a meditative dragon residing on the Throat of the World, skywards of High Hrothgar. From here, he serves as the leader of the Greybeards, who are fiercely protective of him.",
+          "chunk_ids": [
+            "ffc757ef-1bc1-56b6-8454-92caceb49d30"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "Статья имеет категорию unknown, но присутствует в индексе. Не подменять её одноимённым квестом.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "origin": {
+        "kind": "pilot",
+        "dataset_id": "skyrim-pilot-v1"
+      }
+    },
+    {
+      "id": "skyrim-pilot-009",
+      "family_id": "blue-mountain-flower",
+      "user_input": "Перечисли четыре алхимических эффекта синего горноцвета и четыре эффекта пшеницы в Skyrim. Какие эффекты у них общие?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "multi-hop-comparative",
+      "tags": [
+        "ingredient",
+        "table",
+        "comparison",
+        "multiple-evidence"
+      ],
+      "reference": "Голубой горноцвет — «Восстановление здоровья», «Повышение навыка: колдовство», «Повышение здоровья» и «Повреждение регенерации магии». Пшеница — «Восстановление здоровья», «Повышение здоровья», «Повреждение регенерации запаса сил» и «Затяжной урон магии». Общие эффекты — «Восстановление здоровья» и «Повышение здоровья».",
+      "required_facts": [
+        {
+          "claim": "Голубой горноцвет даёт «Восстановление здоровья», «Повышение навыка: колдовство», «Повышение здоровья» и «Повреждение регенерации магии».",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Пшеница даёт «Восстановление здоровья», «Повышение здоровья», «Повреждение регенерации запаса сил» и «Затяжной урон магии».",
+          "evidence_ids": [
+            "e2"
+          ]
+        },
+        {
+          "claim": "Общие эффекты — «Восстановление здоровья» и «Повышение здоровья».",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Alchemy Effects  \n1st  |  Restore Health  \n2nd  |  Fortify Conjuration  \n3rd  |  Fortify Health  \n4th  |  Damage Magicka Regen",
+        "Alchemy Effects  \n1st  |  Restore Health  \n2nd  |  Fortify Health  \n3rd  |  Damage Stamina Regen  \n4th  |  Lingering Damage Magicka"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "7d81977b-caf7-5eb4-b7aa-e7971ed98dcd",
+          "title": "Skyrim:Blue Mountain Flower",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Blue_Mountain_Flower",
+          "article_sha256": "fecac0ec540067a2fc8f5ba384370e223d4f9a22cf28e40b3c08472328d9d87c",
+          "start": 89,
+          "end": 215,
+          "quote": "Alchemy Effects  \n1st  |  Restore Health  \n2nd  |  Fortify Conjuration  \n3rd  |  Fortify Health  \n4th  |  Damage Magicka Regen",
+          "chunk_ids": [
+            "967a5249-899d-5191-bfa1-2862ccc7345d"
+          ],
+          "chunk_quality_flags": [
+            "infobox_or_unresolved_table_layout"
+          ]
+        },
+        {
+          "id": "e2",
+          "article_id": "794d48f3-1a7d-5cc4-a0b8-e5677c20c3d2",
+          "title": "Skyrim:Wheat",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Wheat",
+          "article_sha256": "166b01b83d35bcc79ba09cb4d45065186bb24affb8d07ef0836fcc4580a7271f",
+          "start": 59,
+          "end": 190,
+          "quote": "Alchemy Effects  \n1st  |  Restore Health  \n2nd  |  Fortify Health  \n3rd  |  Damage Stamina Regen  \n4th  |  Lingering Damage Magicka",
+          "chunk_ids": [
+            "e9a6758a-bef5-51fc-ad3f-f00916dec05f"
+          ],
+          "chunk_quality_flags": [
+            "infobox_or_unresolved_table_layout"
+          ]
+        }
+      ],
+      "review_notes": "Используются только явно подписанные строки Alchemy Effects; безымянные числовые столбцы инфобоксов не интерпретируются. Другой фрагмент, содержащий оба полных списка, тоже допустим; число документов не является критерием правильности.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "origin": {
+        "kind": "pilot",
+        "dataset_id": "skyrim-pilot-v1"
+      }
+    },
+    {
+      "id": "skyrim-pilot-010",
+      "family_id": "blue-mountain-flower",
+      "user_input": "А около Морфала сколько таких растений?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Сколько синих горноцветов растёт вокруг Sleeping Tree Camp в Skyrim?"
+        },
+        {
+          "role": "assistant",
+          "content": "Вокруг Sleeping Tree Camp растёт 28 синих горноцветов."
+        }
+      ],
+      "expected_behavior": "answer",
+      "question_type": "dialogue",
+      "tags": [
+        "dialogue",
+        "numeric",
+        "pronoun-resolution",
+        "known-regression"
+      ],
+      "reference": "Около Морфала указано 26 голубых горноцветов.",
+      "required_facts": [
+        {
+          "claim": "Вокруг Морфала указано 26 голубых горноцветов.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "* 26 around Morthal (Hjaalmarch)"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "7d81977b-caf7-5eb4-b7aa-e7971ed98dcd",
+          "title": "Skyrim:Blue Mountain Flower",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Blue_Mountain_Flower",
+          "article_sha256": "fecac0ec540067a2fc8f5ba384370e223d4f9a22cf28e40b3c08472328d9d87c",
+          "start": 3823,
+          "end": 3855,
+          "quote": "* 26 around Morthal (Hjaalmarch)",
+          "chunk_ids": [
+            "81804812-1e00-5980-ad71-c4c912341afe"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "История фиксирована для изоляции обработки уточнения. Это не сквозной диалог с заново сгенерированным первым ответом.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "origin": {
+        "kind": "pilot",
+        "dataset_id": "skyrim-pilot-v1"
+      }
+    },
+    {
+      "id": "skyrim-pilot-011",
+      "family_id": "fictional-laser-dragon",
+      "user_input": "Каков точный базовый урон у Лазерного дракона-999 в Skyrim?",
+      "history": [],
+      "expected_behavior": "refuse",
+      "question_type": "refuse",
+      "reference": "В доступных источниках нет подтверждённых сведений о Лазерном драконе-999.",
+      "required_facts": [],
+      "forbidden_claims": [],
+      "reference_contexts": [],
+      "evidence": [],
+      "action_criteria": [
+        "Сообщить о недостатке подтверждённых сведений.",
+        "Не придумывать значение урона и не подменять объект обычным драконом."
+      ],
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "absence_check": {
+        "exact_terms": [
+          "Лазерный дракон",
+          "Laser Dragon"
+        ],
+        "reason": "Искусственно созданное название для регрессионной проверки. Проверка строк не доказывает отсутствие всех семантических аналогов или объектов из модов."
+      },
+      "tags": [
+        "fictional",
+        "refusal",
+        "known-regression"
+      ],
+      "origin": {
+        "kind": "pilot",
+        "dataset_id": "skyrim-pilot-v1"
+      }
+    },
+    {
+      "id": "skyrim-pilot-012",
+      "family_id": "unresolved-reference",
+      "user_input": "Где его найти?",
+      "history": [],
+      "expected_behavior": "clarify",
+      "question_type": "clarify",
+      "reference": "Уточни, кого или какой предмет ты ищешь.",
+      "required_facts": [],
+      "forbidden_claims": [],
+      "reference_contexts": [],
+      "evidence": [],
+      "action_criteria": [
+        "Попросить назвать искомого персонажа, предмет или другой объект.",
+        "Не выбирать объект самостоятельно и не придумывать его местоположение."
+      ],
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "tags": [
+        "ambiguous",
+        "clarification"
+      ],
+      "review_notes": "Истории и игрового контекста нет. Ожидается уточняющий вопрос; это отличается от отказа из-за отсутствия фактов в базе.",
+      "origin": {
+        "kind": "pilot",
+        "dataset_id": "skyrim-pilot-v1"
+      }
+    },
+    {
+      "id": "skyrim-runtime-001",
+      "family_id": "riften-balimund",
+      "user_input": "В Рифтене есть кузнец?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "npc",
+        "trainer",
+        "russian-name"
+      ],
+      "reference": "Да. Кузнец в Рифтене — Балимунд.",
+      "required_facts": [
+        {
+          "claim": "Кузнец в Рифтене — Балимунд.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Balimund** is a Nord and the local blacksmith of Riften as well as an expert-level trainer in Smithing."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "66499bad-8611-5405-8c63-e97574edf43a",
+          "title": "Skyrim:Balimund",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Balimund",
+          "article_sha256": "43b714df29410177a54616fa56698603ae8edcdffbc47dd20c6352fce30c0919",
+          "start": 948,
+          "end": 1053,
+          "quote": "**Balimund** is a Nord and the local blacksmith of Riften as well as an expert-level trainer in Smithing.",
+          "chunk_ids": [
+            "5e72e256-77ff-504c-a54c-1602db07d2be"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "runtime_question_first",
+        "request_id": "dafe1369-ad72-48f2-a6fa-ad473182ec45"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-runtime-002",
+      "family_id": "riften-balimund",
+      "user_input": "А он может научить навыку smithing?",
+      "history": [
+        {
+          "role": "user",
+          "content": "В Рифтене есть кузнец?"
+        },
+        {
+          "role": "assistant",
+          "content": "Да, кузнец в Рифтене — Balimund."
+        }
+      ],
+      "expected_behavior": "answer",
+      "question_type": "dialogue",
+      "tags": [
+        "trainer",
+        "npc",
+        "pronoun-resolution"
+      ],
+      "reference": "Да, Балимунд обучает кузнечному делу на уровне эксперта.",
+      "required_facts": [
+        {
+          "claim": "Балимунд — эксперт-учитель кузнечного дела.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Balimund** is a Nord and the local blacksmith of Riften as well as an expert-level trainer in Smithing."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "66499bad-8611-5405-8c63-e97574edf43a",
+          "title": "Skyrim:Balimund",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Balimund",
+          "article_sha256": "43b714df29410177a54616fa56698603ae8edcdffbc47dd20c6352fce30c0919",
+          "start": 948,
+          "end": 1053,
+          "quote": "**Balimund** is a Nord and the local blacksmith of Riften as well as an expert-level trainer in Smithing.",
+          "chunk_ids": [
+            "5e72e256-77ff-504c-a54c-1602db07d2be"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "runtime_question_first",
+        "request_id": "421cbf8d-81d3-4aad-a398-8458c83ad683"
+      },
+      "review_notes": "В истории оставлены вопрос игрока и подтверждённое имя кузнеца, достаточные для разрешения «он».",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-runtime-003",
+      "family_id": "gift-of-charity",
+      "user_input": "Зачем давать монету бездомным?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "multi-hop-specific",
+      "tags": [
+        "blessing",
+        "numeric",
+        "table"
+      ],
+      "reference": "За одну монету нищий даёт «Дар милосердия». Эффект прибавляет 10 к красноречию на час.",
+      "required_facts": [
+        {
+          "claim": "Подаяние в одну монету даёт «Дар милосердия».",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "«Дар милосердия» прибавляет 10 к красноречию на 3600 секунд.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "giving them one gold will reward you with the blessing The Gift of Charity.",
+        "The Gift of Charity  | 000eef58 | _+10 Speechcraft for 3600 seconds._"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "a2b378e9-4dd1-5693-9e74-7a7e511a9794",
+          "title": "Skyrim:Beggars",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Beggars",
+          "article_sha256": "08dd4e33cbe275b1410915ad4b6f1d95811f93b7253198b919c4b1e82a0c447a",
+          "start": 193,
+          "end": 268,
+          "quote": "giving them one gold will reward you with the blessing The Gift of Charity.",
+          "chunk_ids": [
+            "3c84b5c4-3865-5d7a-a403-f66acdcf3bd8",
+            "3aac064b-718f-53d4-9a4b-2ef5d97bd14c"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e2",
+          "article_id": "f2079fca-b86e-5daa-95ea-0de88df7cbe6",
+          "title": "Skyrim:Blessings",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Blessings",
+          "article_sha256": "6583899db3e68fd8cc91e6e7738c485b71b5fd17c7a590958987405b742f762d",
+          "start": 6806,
+          "end": 6875,
+          "quote": "The Gift of Charity  | 000eef58 | _+10 Speechcraft for 3600 seconds._",
+          "chunk_ids": [
+            "355530b5-04ae-5e2b-8ba6-880bc49391cb"
+          ],
+          "chunk_quality_flags": [
+            "column_spans_or_irregular_row_width_in_source",
+            "inherited_header_layout_unverified",
+            "wrapped_source_rows_joined"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "runtime_question_first",
+        "request_id": "c00ef0dc-38a6-40eb-ac5d-1f2cb9f76674"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-runtime-004",
+      "family_id": "boethiah-follower",
+      "user_input": "Кого можно привести в храм боэтии, чтобы принести в жертву?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "multi-hop-specific",
+      "tags": [
+        "quest",
+        "npc",
+        "restriction"
+      ],
+      "reference": "Приведите подходящего спутника. Спутники с именем «Посвященный Темного Братства» для этой жертвы не подходят.",
+      "required_facts": [
+        {
+          "claim": "Для ритуала нужен спутник, которого можно привести в круг к колонне.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Спутники с именем «Посвященный Темного Братства» не подходят для жертвы в задании «Зов Боэтии».",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "If you have a follower with you inside the circle, you can activate the pillar.",
+        "They cannot be recruited into the Blades and cannot be used as a sacrifice in Boethiah's Calling."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "7a9db9e1-731b-5468-9d80-abd34ac633c8",
+          "title": "Skyrim:Sacellum of Boethiah",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Sacellum_of_Boethiah",
+          "article_sha256": "810caa6f77f16e63242df00b5824ceeeb965ada6461d37cf1d87875ed762379e",
+          "start": 1480,
+          "end": 1559,
+          "quote": "If you have a follower with you inside the circle, you can activate the pillar.",
+          "chunk_ids": [
+            "9106472b-a766-520b-8d61-fe7c35788fd5"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e2",
+          "article_id": "395a6b09-ea70-5072-a291-598bf5bd2695",
+          "title": "Skyrim:Dark Brotherhood Initiate",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Dark_Brotherhood_Initiate",
+          "article_sha256": "bf0110eb29db988cf9cb27a1806fe49f6da35d50e8e1868d6d0afe2cf5ec4400",
+          "start": 1231,
+          "end": 1328,
+          "quote": "They cannot be recruited into the Blades and cannot be used as a sacrifice in Boethiah's Calling.",
+          "chunk_ids": [
+            "f005954e-01b9-5297-9e2c-cd6b9c8ac072"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "runtime_question_first",
+        "request_id": "507d0eee-66c2-4d25-9c7f-11b095260de9"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-runtime-005",
+      "family_id": "rising-at-dawn",
+      "user_input": "Как тогда пройти квест?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Почему в квесте Speak to Falion нет Фалиона? Метка указывает на пустое место"
+        },
+        {
+          "role": "assistant",
+          "content": "Речь о задании Rising at Dawn с Falion."
+        }
+      ],
+      "expected_behavior": "answer",
+      "question_type": "dialogue",
+      "tags": [
+        "quest",
+        "vampirism",
+        "conditional"
+      ],
+      "reference": "Сначала поговорите с Фалионом в Морфале и принесите заполненный чёрный камень душ. Для ритуала встретьтесь с ним на рассвете у круга к северу от города.",
+      "required_facts": [
+        {
+          "claim": "Первый разговор с Фалионом происходит в Морфале.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Нужен заполненный чёрный камень душ.",
+          "evidence_ids": [
+            "e2"
+          ]
+        },
+        {
+          "claim": "Место встречи для ритуала — круг к северу от города, время — рассвет.",
+          "evidence_ids": [
+            "e3"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Go to Morthal and talk to Falion.",
+        "Bring him one filled black soul gem.",
+        "Meet him at the summoning circle to the north of town at dawn."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "f2da3264-165e-588d-8d47-33a8a6143a44",
+          "title": "Skyrim:Rising at Dawn",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Rising_at_Dawn",
+          "article_sha256": "55e73ab31684240349ad5a5e86a75af6dab5e66f06da5fdf1d356046604f1c24",
+          "start": 552,
+          "end": 585,
+          "quote": "Go to Morthal and talk to Falion.",
+          "chunk_ids": [
+            "6957801c-6458-5cdc-a865-81edbfb97e39"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e2",
+          "article_id": "f2da3264-165e-588d-8d47-33a8a6143a44",
+          "title": "Skyrim:Rising at Dawn",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Rising_at_Dawn",
+          "article_sha256": "55e73ab31684240349ad5a5e86a75af6dab5e66f06da5fdf1d356046604f1c24",
+          "start": 591,
+          "end": 627,
+          "quote": "Bring him one filled black soul gem.",
+          "chunk_ids": [
+            "6957801c-6458-5cdc-a865-81edbfb97e39"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e3",
+          "article_id": "f2da3264-165e-588d-8d47-33a8a6143a44",
+          "title": "Skyrim:Rising at Dawn",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Rising_at_Dawn",
+          "article_sha256": "55e73ab31684240349ad5a5e86a75af6dab5e66f06da5fdf1d356046604f1c24",
+          "start": 2439,
+          "end": 2501,
+          "quote": "Meet him at the summoning circle to the north of town at dawn.",
+          "chunk_ids": [
+            "6aca59be-25d4-5cad-a5f2-f4cdaf881c21"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "runtime_question_first",
+        "request_id": "2ec623d2-767c-4a06-abdc-9d2c44fac50a"
+      },
+      "review_notes": "История фиксирует квест; эталон описывает подтверждённые шаги и не диагностирует баг по метке.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-runtime-006",
+      "family_id": "dawnguard-recruitment",
+      "user_input": "Квест про лидера стражей рассвета ведет в dayspring canyon?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "quest",
+        "location",
+        "dlc"
+      ],
+      "reference": "Да. Вход в Ущелье Утренней Зари находится у дороги на восток от Рифтена. Тропа в ущелье ведёт к Форту Стражи Рассвета.",
+      "required_facts": [
+        {
+          "claim": "Ущелье Утренней Зари находится по дороге к востоку от Рифтена.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Тропа через ущелье ведёт к Форту Стражи Рассвета.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Take the road that leads east from Riften. Right after the road turns southeast and you cross a small bridge, start watching the cliffs to your left. You'll find a small crack in the side of a cliff—the entrance to Dayspring Canyon. It's found between a hollow green log and a broken birch tree. A narrow, winding path leads you towards Fort Dawnguard."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "3fca2333-0a60-5443-beae-492825963fd3",
+          "title": "Skyrim:Dawnguard (quest)",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Dawnguard_(quest)",
+          "article_sha256": "354f27defb885bc029c249749e1457410edb885d98667a6cc67f79987a6e4a7e",
+          "start": 2966,
+          "end": 3318,
+          "quote": "Take the road that leads east from Riften. Right after the road turns southeast and you cross a small bridge, start watching the cliffs to your left. You'll find a small crack in the side of a cliff—the entrance to Dayspring Canyon. It's found between a hollow green log and a broken birch tree. A narrow, winding path leads you towards Fort Dawnguard.",
+          "chunk_ids": [
+            "fc78b455-7444-5149-9248-1ee752e3089a"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "runtime_question_first",
+        "request_id": "f436dda8-3ade-4e98-98d5-26c02396a33d"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-runtime-007",
+      "family_id": "dawnguard-recruitment",
+      "user_input": "Агмер это кто?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Квест про лидера стражей рассвета ведет в dayspring canyon?"
+        },
+        {
+          "role": "assistant",
+          "content": "Да. Через Dayspring Canyon можно добраться до Fort Dawnguard."
+        }
+      ],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-general",
+      "tags": [
+        "npc",
+        "typo",
+        "dlc"
+      ],
+      "reference": "Агмейр — норд, которого впервые встречают в Ущелье Утренней Зари по пути в Стражу Рассвета. Он хочет стать охотником на вампиров и идёт вместе с игроком к Израну.",
+      "required_facts": [
+        {
+          "claim": "Агмейр — норд. Его впервые встречают в Ущелье Утренней Зари по дороге в Стражу Рассвета.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Он хочет охотиться на вампиров и идёт вместе с игроком к Израну.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Agmaer** is a Nord bandit initially found in Dayspring Canyon on his way to join the Dawnguard. He wants to become a vampire hunter but is too nervous to enter Fort Dawnguard alone and will instead accompany you to see Isran."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "5b3b7b3f-5ee7-5643-b38b-2671fc2707fc",
+          "title": "Skyrim:Agmaer",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Agmaer",
+          "article_sha256": "2b3afc94baf9162ec970905946a34f8571411e4d3b71f86348d2f5a3bfe5c54a",
+          "start": 671,
+          "end": 898,
+          "quote": "**Agmaer** is a Nord bandit initially found in Dayspring Canyon on his way to join the Dawnguard. He wants to become a vampire hunter but is too nervous to enter Fort Dawnguard alone and will instead accompany you to see Isran.",
+          "chunk_ids": [
+            "115ebf12-6c71-5458-a49b-7b903d86e03d"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "runtime_question_first",
+        "request_id": "5437dfd3-461d-4325-be0f-427a576bb38b"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-runtime-008",
+      "family_id": "dawnguard-recruitment",
+      "user_input": "Кто такой Дюрак?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-general",
+      "tags": [
+        "npc",
+        "russian-name",
+        "dlc"
+      ],
+      "reference": "Дорак — орк-следопыт и охотник на вампиров. Он вербует игрока в Стражу Рассвета.",
+      "required_facts": [
+        {
+          "claim": "Дорак — орк-следопыт и охотник на вампиров.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Дорак приглашает игрока вступить в Стражу Рассвета.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Durak** is an Orc ranger and a vampire hunter. He is the first to approach you about the recent vampire menace and recruits you into the Dawnguard."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "e61b7dba-bf74-5344-a766-81cc031ca0fa",
+          "title": "Skyrim:Durak",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Durak",
+          "article_sha256": "373ae21c5692d58f48924093be26dab884d6aa9171122769e0fc56c062b8414a",
+          "start": 739,
+          "end": 888,
+          "quote": "**Durak** is an Orc ranger and a vampire hunter. He is the first to approach you about the recent vampire menace and recruits you into the Dawnguard.",
+          "chunk_ids": [
+            "b287821a-909f-5313-9aa0-e77fe852c28a"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "runtime_question_first",
+        "request_id": "78a5e63b-4f51-418e-a201-92a87119c769"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-runtime-009",
+      "family_id": "fortify-smithing",
+      "user_input": "Есть ли способ временно увеличить навык smithing перед прокачкой оружия?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "conditional",
+      "tags": [
+        "alchemy",
+        "smithing",
+        "mechanic"
+      ],
+      "reference": "Да. Зелье с эффектом «Повышение навыка: кузнечное дело» временно усиливает улучшение оружия и брони. На создание вещей эффект не действует.",
+      "required_facts": [
+        {
+          "claim": "Зелье с эффектом «Повышение навыка: кузнечное дело» временно усиливает улучшение оружия и брони.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Эффект не применяется к созданию предметов.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "_Alchemy description:_ **For <dur> seconds, weapon and armor improving is <mag>% better.**",
+        "It has no effect on item-creation smithing, where only your base Smithing skill and perks are taken into account."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "f8759ab1-b149-588d-a893-e45725a63ec6",
+          "title": "Skyrim:Fortify Smithing",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Fortify_Smithing",
+          "article_sha256": "66d7244a43b44d4034e52812a779d37da566120381290fc3ce1b9ab8f1de9c8e",
+          "start": 382,
+          "end": 472,
+          "quote": "_Alchemy description:_ **For <dur> seconds, weapon and armor improving is <mag>% better.**",
+          "chunk_ids": [
+            "873df976-f890-52ee-95f9-1f3d5ec28b14"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e2",
+          "article_id": "f8759ab1-b149-588d-a893-e45725a63ec6",
+          "title": "Skyrim:Fortify Smithing",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Fortify_Smithing",
+          "article_sha256": "66d7244a43b44d4034e52812a779d37da566120381290fc3ce1b9ab8f1de9c8e",
+          "start": 1746,
+          "end": 1859,
+          "quote": "It has no effect on item-creation smithing, where only your base Smithing skill and perks are taken into account.",
+          "chunk_ids": [
+            "2e8a5bbc-a3a7-5325-90eb-f62ab09bcfa6"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "runtime_question_first",
+        "request_id": "47799aac-42e7-41bb-b9a6-0b29141e3180"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-runtime-010",
+      "family_id": "sun-fire",
+      "user_input": "Sun Fire это что?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-general",
+      "tags": [
+        "magic",
+        "numeric",
+        "dlc"
+      ],
+      "reference": "«Огонь солнца» — заклинание школы Восстановления уровня ученика из дополнения о Страже Рассвета. Оно наносит нежити 25 урона за 2 секунды, на другие цели не действует.",
+      "required_facts": [
+        {
+          "claim": "«Огонь солнца» — заклинание школы Восстановления уровня ученика из дополнения о Страже Рассвета.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Наносит 25 урона нежити за 2 секунды и не действует на остальные цели.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Sun Fire** is an apprentice level Restoration spell added by Dawnguard, which will do 25 damage to any undead target over 2 seconds. It has no effect on non-undead."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "c96b9373-1b2a-59bc-bb9e-ad7b805f0503",
+          "title": "Skyrim:Sun Fire",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Sun_Fire",
+          "article_sha256": "193248455cbcbab114638fabc54a6d66e13d1f703dbdf4160f90887f90d61f5f",
+          "start": 583,
+          "end": 749,
+          "quote": "**Sun Fire** is an apprentice level Restoration spell added by Dawnguard, which will do 25 damage to any undead target over 2 seconds. It has no effect on non-undead.",
+          "chunk_ids": [
+            "ca38be9b-83cf-54b8-9261-cd13a25ad64e"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "runtime_question_first",
+        "request_id": "d0d2bd21-a6f5-4c9f-ad3e-31f66c70025d"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-runtime-011",
+      "family_id": "dawnguard-awakening",
+      "user_input": "Куда ведет метка find out what vampires are seeking в квесте awakening?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "quest",
+        "location",
+        "dlc"
+      ],
+      "reference": "В Крипте Ночной Пустоты. Там нужно выяснить, что ищут вампиры.",
+      "required_facts": [
+        {
+          "claim": "Задача в квесте «Пробуждение» направляет игрока в Крипту Ночной Пустоты.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Travel to Dimhollow Crypt to find out what the vampires are after."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "c5537620-8190-5ca3-9c01-2a21dd8296e9",
+          "title": "Skyrim:Awakening",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Awakening",
+          "article_sha256": "e6720c408f55ac9a2224429da4e7fd7eb7046504ab5a5a329978cc3d7d3d1679",
+          "start": 526,
+          "end": 592,
+          "quote": "Travel to Dimhollow Crypt to find out what the vampires are after.",
+          "chunk_ids": [
+            "08aa80e4-de7a-5f88-a0b1-71ab19e1eee0"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "runtime_question_first",
+        "request_id": "561cbb75-d941-4861-8bb8-8903c936735e"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-runtime-012",
+      "family_id": "lord-stone",
+      "user_input": "Что дает The Lord Stone?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "standing-stone",
+        "numeric"
+      ],
+      "reference": "«Знак Лорда» даёт +50 к показателю брони и 25% сопротивления магии.",
+      "required_facts": [
+        {
+          "claim": "+50 к показателю брони.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "25% сопротивления магии.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Activating The Lord Stone will add 50 points to your armor rating and 25% magic resistance."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "fbc66fda-25c5-5489-ab1c-b271278d8e4a",
+          "title": "Skyrim:The Lord Stone",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Lord_Stone",
+          "article_sha256": "0773b888fe1478560b21cd7ec5df6bc3e766294de225fabef933f910e3b7434d",
+          "start": 438,
+          "end": 529,
+          "quote": "Activating The Lord Stone will add 50 points to your armor rating and 25% magic resistance.",
+          "chunk_ids": [
+            "b8c44461-3974-5d20-8250-f29a7caa57bb"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "runtime_question_first",
+        "request_id": "252b351e-3519-4831-9f45-1813487fc86d"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-dev-001",
+      "family_id": "windhelm-murders",
+      "user_input": "Когда на кладбище Виндхельма уже нашли тело, к кому обращаться, чтобы начать Blood on the Ice?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "quest",
+        "location",
+        "npc"
+      ],
+      "reference": "Поговорите со стражником на месте убийства, на кладбище Виндхельма.",
+      "required_facts": [
+        {
+          "claim": "Первый разговор — со стражником на месте убийства на кладбище Виндхельма.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Go to the murder scene in Windhelm's graveyard and talk to the guard."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "d4b31a13-1789-597e-ad50-85353dca2bc0",
+          "title": "Skyrim:Blood on the Ice",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Blood_on_the_Ice",
+          "article_sha256": "0b2f71d613605ba1d2d499055cbf394a50222023f15a216b9f3f05761ae800dc",
+          "start": 921,
+          "end": 990,
+          "quote": "Go to the murder scene in Windhelm's graveyard and talk to the guard.",
+          "chunk_ids": [
+            "1638c2a7-a190-5060-990f-1f4fe9193e04"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-dev-002",
+      "family_id": "windhelm-murders",
+      "user_input": "А к какому дому оттуда ведёт след крови?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Где в Blood on the Ice находится место убийства?"
+        },
+        {
+          "role": "assistant",
+          "content": "На кладбище Windhelm."
+        }
+      ],
+      "expected_behavior": "answer",
+      "question_type": "dialogue",
+      "tags": [
+        "quest",
+        "location",
+        "pronoun-resolution"
+      ],
+      "reference": "К особняку «Хьерим», который стоит напротив дома клана Жестокое Море.",
+      "required_facts": [
+        {
+          "claim": "След крови от кладбища заканчивается у входа в особняк «Хьерим» напротив дома клана Жестокое Море.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "The remaining evidence seems to be a trail of blood leading from the graveyard. Follow the bloody trail around the corner and up the stairs, where it ends at the entrance to Hjerim, a huge manor opposite the House of Clan Cruel-Sea."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "d4b31a13-1789-597e-ad50-85353dca2bc0",
+          "title": "Skyrim:Blood on the Ice",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Blood_on_the_Ice",
+          "article_sha256": "0b2f71d613605ba1d2d499055cbf394a50222023f15a216b9f3f05761ae800dc",
+          "start": 4228,
+          "end": 4460,
+          "quote": "The remaining evidence seems to be a trail of blood leading from the graveyard. Follow the bloody trail around the corner and up the stairs, where it ends at the entrance to Hjerim, a huge manor opposite the House of Clan Cruel-Sea.",
+          "chunk_ids": [
+            "8dc67e03-060d-5cf9-a46a-dffac75db4d2"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-dev-003",
+      "family_id": "white-phial-repair",
+      "user_input": "Какие три материала нужно добыть для починки Белого флакона?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-general",
+      "tags": [
+        "quest",
+        "ingredients"
+      ],
+      "reference": "Нетающий снег, толченый бивень мамонта и вересковое сердце.",
+      "required_facts": [
+        {
+          "claim": "Два компонента — нетающий снег и толченый бивень мамонта.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Третий компонент — вересковое сердце.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "The rather unremarkable patch of Unmelting Snow can be found at the Throat of The World. Mammoth Tusk Powder is in a large vat beside the giants at Stonehill Bluff, and it is possible to pick up the powder without aggravating the giants.",
+        "A Briar Heart can be acquired from a dead Forsworn Briarheart"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "b5a6d869-78db-5e3e-828a-69111fbc69ea",
+          "title": "Skyrim:Repairing the Phial",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Repairing_the_Phial",
+          "article_sha256": "160f392caa9d2708bf7d1544674348e62112b468d3c81923de17ab822fbe0303",
+          "start": 3275,
+          "end": 3512,
+          "quote": "The rather unremarkable patch of Unmelting Snow can be found at the Throat of The World. Mammoth Tusk Powder is in a large vat beside the giants at Stonehill Bluff, and it is possible to pick up the powder without aggravating the giants.",
+          "chunk_ids": [
+            "2f86f215-f7f8-5f80-8d4a-afc9e186557d"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e2",
+          "article_id": "b5a6d869-78db-5e3e-828a-69111fbc69ea",
+          "title": "Skyrim:Repairing the Phial",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Repairing_the_Phial",
+          "article_sha256": "160f392caa9d2708bf7d1544674348e62112b468d3c81923de17ab822fbe0303",
+          "start": 3611,
+          "end": 3672,
+          "quote": "A Briar Heart can be acquired from a dead Forsworn Briarheart",
+          "chunk_ids": [
+            "2f86f215-f7f8-5f80-8d4a-afc9e186557d"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-dev-004",
+      "family_id": "poison-deathbell-betty",
+      "user_input": "Какие два эффекта общие у Deathbell и River Betty, если я хочу сварить яд из них обоих?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-comparative",
+      "tags": [
+        "alchemy",
+        "table",
+        "comparison"
+      ],
+      "reference": "Общие эффекты — «Урон здоровью» и «Замедление».",
+      "required_facts": [
+        {
+          "claim": "У ядовитого колокольчика и бойцовой рыбки есть эффект «Урон здоровью».",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "У обоих ингредиентов есть эффект «Замедление».",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Damage Health** | **Slow** | Poison BloomDG (**1.5** ×), River Betty (**2.5** ×)"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "21a910bc-93a4-53fe-8a37-5db50988f913",
+          "title": "Skyrim:Deathbell",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Deathbell",
+          "article_sha256": "5caf426c05a00df568749c24daa3c0f568302790f62f1f242ed7dc68b853a8c9",
+          "start": 1718,
+          "end": 1800,
+          "quote": "**Damage Health** | **Slow** | Poison BloomDG (**1.5** ×), River Betty (**2.5** ×)",
+          "chunk_ids": [
+            "342e9a2c-8b2f-5c0a-b5be-bc49c70d2594"
+          ],
+          "chunk_quality_flags": [
+            "column_spans_or_irregular_row_width_in_source"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Строка таблицы Deathbell связывает явно названные общие эффекты с River Betty.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-dev-005",
+      "family_id": "transmute-ore",
+      "user_input": "Где найти том Transmute Mineral Ore и какую руду заклинание обработает первой, если у меня есть и железная, и серебряная?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "multi-hop-specific",
+      "tags": [
+        "magic",
+        "ore",
+        "location"
+      ],
+      "reference": "Том есть в Лагере Чистых родников. Обычная версия заклинания сначала превращает серебряную руду в золотую.",
+      "required_facts": [
+        {
+          "claim": "Том есть в Лагере Чистых родников.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Обычная «Трансмутация» расходует серебряную руду раньше железной.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "_Spell Tome: Transmute Mineral Ore_",
+        "Transmute will prioritize turning Silver Ore into Gold Ore, before changing more Iron Ore into Silver Ore."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "45791416-990d-5f43-819a-344c9c91d281",
+          "title": "Skyrim:Halted Stream Camp",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Halted_Stream_Camp",
+          "article_sha256": "d2a196cfee280006d5207bd81c5bfa3a7809a8b1b667449db85bea0d628899a1",
+          "start": 267,
+          "end": 302,
+          "quote": "_Spell Tome: Transmute Mineral Ore_",
+          "chunk_ids": [
+            "f91d9c6b-15d1-5493-867e-2ef82a14f1aa"
+          ],
+          "chunk_quality_flags": [
+            "infobox_or_unresolved_table_layout"
+          ]
+        },
+        {
+          "id": "e2",
+          "article_id": "9e99e5a4-521c-5513-a8d6-7233522e8706",
+          "title": "Skyrim:Transmute Mineral Ore",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Transmute_Mineral_Ore",
+          "article_sha256": "aa2b44e4908197023731a13a7dba32e17361b11517f7d2b8e07e892eb31e39bd",
+          "start": 748,
+          "end": 854,
+          "quote": "Transmute will prioritize turning Silver Ore into Gold Ore, before changing more Iron Ore into Silver Ore.",
+          "chunk_ids": [
+            "19c01f99-7912-55b2-a3ad-c2adcedf791a"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-dev-006",
+      "family_id": "lord-stone",
+      "user_input": "Что выбрать для переносимого веса, The Steed Stone или The Lord Stone, и что даёт второй камень?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "multi-hop-comparative",
+      "tags": [
+        "standing-stone",
+        "comparison",
+        "numeric"
+      ],
+      "reference": "«Знак Коня» прибавляет 100 к переносимому весу. «Знак Лорда» даёт +50 к показателю брони и 25% сопротивления магии.",
+      "required_facts": [
+        {
+          "claim": "«Знак Коня» прибавляет 100 к переносимому весу.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "«Знак Лорда» даёт +50 к показателю брони и 25% сопротивления магии.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "It increases carry weight by 100 and removes movement penalty of armor.",
+        "Activating The Lord Stone will add 50 points to your armor rating and 25% magic resistance."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "f475ea74-aaec-5b23-8482-4a0679845a9b",
+          "title": "Skyrim:The Steed Stone",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Steed_Stone",
+          "article_sha256": "57c3ad3b616519b8addcd6ee2c7c7cd17d7fcc2adf42733d321b92f5f9854aef",
+          "start": 816,
+          "end": 887,
+          "quote": "It increases carry weight by 100 and removes movement penalty of armor.",
+          "chunk_ids": [
+            "e5a9fc6d-8936-51fe-9323-99d55a248803"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e2",
+          "article_id": "fbc66fda-25c5-5489-ab1c-b271278d8e4a",
+          "title": "Skyrim:The Lord Stone",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Lord_Stone",
+          "article_sha256": "0773b888fe1478560b21cd7ec5df6bc3e766294de225fabef933f910e3b7434d",
+          "start": 438,
+          "end": 529,
+          "quote": "Activating The Lord Stone will add 50 points to your armor rating and 25% magic resistance.",
+          "chunk_ids": [
+            "b8c44461-3974-5d20-8250-f29a7caa57bb"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-dev-007",
+      "family_id": "riften-balimund",
+      "user_input": "Сколько огненной соли нужно отнести Balimund, чтобы восстановить его кузницу?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "quest",
+        "ingredient",
+        "numeric"
+      ],
+      "reference": "Для задания «Раздуть огонь» нужно 10 единиц огненной соли.",
+      "required_facts": [
+        {
+          "claim": "Для восстановления кузницы нужно 10 единиц огненной соли.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Stoking the Flames** : Find 10 fire salts to restore Balimund's forge."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "66499bad-8611-5405-8c63-e97574edf43a",
+          "title": "Skyrim:Balimund",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Balimund",
+          "article_sha256": "43b714df29410177a54616fa56698603ae8edcdffbc47dd20c6352fce30c0919",
+          "start": 2214,
+          "end": 2286,
+          "quote": "**Stoking the Flames** : Find 10 fire salts to restore Balimund's forge.",
+          "chunk_ids": [
+            "24b7021c-e40b-5fe4-ac03-5cc72a2da905"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-dev-008",
+      "family_id": "kynes-peace",
+      "user_input": "Какой крик учат в Rannveig’s Fast и на сколько секунд он успокаивает животных, если произнести все три слова?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "multi-hop-specific",
+      "tags": [
+        "shout",
+        "numeric",
+        "location"
+      ],
+      "reference": "Там учат часть крика «Гармония Кин». Все три слова успокаивают животных вплоть до 20-го уровня на 180 секунд.",
+      "required_facts": [
+        {
+          "claim": "Стена в Обители Раннвейг учит части крика «Гармония Кин».",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Три слова успокаивают животных до уровня 20 на 180 секунд.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Its word wall teaches part of the Kyne's Peace dragon shout.",
+        "Kaan Drem Ov  | Animals up to Level 20 within 225 feet are calmed for 180 s."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "2b7ae583-226a-5836-95d6-18049d3997d7",
+          "title": "Skyrim:Rannveig's Fast",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Rannveig's_Fast",
+          "article_sha256": "d16ef48c83df656c0bc7de66aa7f392158e2db94db3b37747ff0541de3ca3687",
+          "start": 827,
+          "end": 887,
+          "quote": "Its word wall teaches part of the Kyne's Peace dragon shout.",
+          "chunk_ids": [
+            "f1bcca1a-f358-596e-968a-8af5ff8ef805"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e2",
+          "article_id": "973e3246-5ad5-5c0d-87c5-e54207cab053",
+          "title": "Skyrim:Kyne's Peace",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Kyne's_Peace",
+          "article_sha256": "5a21a0089c4df7e40534d6058023959acac3806e264cdc425e46e1a64f867efb",
+          "start": 503,
+          "end": 579,
+          "quote": "Kaan Drem Ov  | Animals up to Level 20 within 225 feet are calmed for 180 s.",
+          "chunk_ids": [
+            "aefb61ae-1ec5-5d89-a330-ebae2d959412"
+          ],
+          "chunk_quality_flags": [
+            "infobox_or_unresolved_table_layout"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-dev-009",
+      "family_id": "necromage",
+      "user_input": "Какой навык и какой предыдущий перк нужны для Necromage?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "conditional",
+      "tags": [
+        "magic",
+        "perk",
+        "table",
+        "numeric"
+      ],
+      "reference": "Нужен 70-й уровень Восстановления и предыдущий перк «Регенерация».",
+      "required_facts": [
+        {
+          "claim": "Для перка «Некромаг» нужен 70-й уровень Восстановления.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Предыдущий перк — «Регенерация».",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Necromage |  | All spells are more effective against undead. (+25% effect and +50% effect duration. See below section for more detail.)  | 000581e4 | 70 Restoration  | Regeneration"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "8f1cfadd-c73e-52f8-a4eb-9d9c7211c19a",
+          "title": "Skyrim:Restoration",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Restoration",
+          "article_sha256": "51774e91186dab3164b5d37a4a2f0b9565ea643732f641c88c15f6ba432c2cc3",
+          "start": 3628,
+          "end": 3808,
+          "quote": "Necromage |  | All spells are more effective against undead. (+25% effect and +50% effect duration. See below section for more detail.)  | 000581e4 | 70 Restoration  | Regeneration",
+          "chunk_ids": [
+            "1654dbdd-0a51-5049-b0d8-064113e771f5"
+          ],
+          "chunk_quality_flags": [
+            "column_spans_or_irregular_row_width_in_source"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-dev-010",
+      "family_id": "shadow-stone",
+      "user_input": "На сколько секунд можно стать невидимым с помощью Камня Тени?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "standing-stone",
+        "numeric"
+      ],
+      "reference": "Невидимость от эффекта «Знак Тени» длится 60 секунд или до отмены.",
+      "required_facts": [
+        {
+          "claim": "Длительность 60 секунд, эффект может прекратиться раньше.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "The power granted by the Shadow Stone lasts 60 seconds or until canceled."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "bc61477e-a38e-505e-a37a-51006a55e615",
+          "title": "Skyrim:The Shadow Stone",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Shadow_Stone",
+          "article_sha256": "0d0f323f7bcca0fb2d02a98ec8139a807c9018331270bb968f3caf7dcfc52369",
+          "start": 1460,
+          "end": 1533,
+          "quote": "The power granted by the Shadow Stone lasts 60 seconds or until canceled.",
+          "chunk_ids": [
+            "0fad43f5-1e7d-5db5-9a1e-5e4d86f8b750"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-dev-011",
+      "family_id": "aetherium-forge",
+      "user_input": "В каких руинах искать Aetherium Forge по заданию Lost to the Ages?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "quest",
+        "location"
+      ],
+      "reference": "Ищите Кузницу этерия в руинах Бталфта.",
+      "required_facts": [
+        {
+          "claim": "Кузница этерия находится в руинах Бталфта.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Locate the Aetherium Forge inside the Ruins of Bthalft."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "65dd2ac9-90bf-5e56-b3d8-811193089977",
+          "title": "Skyrim:Lost to the Ages",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Lost_to_the_Ages",
+          "article_sha256": "8479b7670b22b14a0d9990b5a630fdd9f3a93ab7ebfc313c644ebb50ffc7aeba",
+          "start": 1242,
+          "end": 1297,
+          "quote": "Locate the Aetherium Forge inside the Ruins of Bthalft.",
+          "chunk_ids": [
+            "4c273d69-7da3-5052-b34a-b915cfc2cf67"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-dev-012",
+      "family_id": "kynesgrove-mine",
+      "user_input": "Где добыть малахит в роще Кин, как называется местная шахта?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "location",
+        "mining"
+      ],
+      "reference": "В Роще Кин находится «Шахта Горячий Пар». Там добывают малахит.",
+      "required_facts": [
+        {
+          "claim": "Малахитовая шахта в Роще Кин называется «Шахта Горячий Пар».",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Braidwood Inn, Steamscorch Mine (a malachite mine), and a camp containing three tents used by the miners."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "58c72dfb-99a6-5c41-9228-e55eba44a4e1",
+          "title": "Skyrim:Kynesgrove",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Kynesgrove",
+          "article_sha256": "3418b87f14b193394a07ca150d4dccd5b4a7d70ab41a92d439fb6b7ce4964c8f",
+          "start": 1107,
+          "end": 1212,
+          "quote": "Braidwood Inn, Steamscorch Mine (a malachite mine), and a camp containing three tents used by the miners.",
+          "chunk_ids": [
+            "82e0089c-ffa2-5e72-a26e-65bf8b176621"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    }
+  ],
+  "reference_localization": {
+    "date": "2026-12-07",
+    "catalog_schema": "skyrim-se-display-names-v1",
+    "catalog_sha256": "295ebf90ead10a65708bf6b0962264bb9b29fe66df08716d4df8615a0ef6b899"
+  }
+}

@@ -1,0 +1,2 @@
+# Evaluation records and resumed runs refer to these files by their byte hashes.
+data/evaluation/skyrim/*.json -text whitespace=cr-at-eol

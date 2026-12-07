@@ -1,0 +1,58 @@
+game = "Skyrim"
+collection = "skyrim_lore_v1"
+expected_chunks = 46595
+data_path = "data/processed/skyrim/chunks.jsonl"
+
+[chunking]
+max_tokens = 768
+overlap_tokens = 64
+
+[index]
+schema = "skyrim-dense-index-v1"
+chunks_sha256 = "57ebb7d3e8f7aaacc2f19bd436267ed097293de6dfa554a6ec93a74f037a11df"
+tokenizer_sha256 = "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+
+[models]
+embedding = "BAAI/bge-m3"
+embedding_revision = "5617a9f61b028005a4858fdac845db406aefb181"
+reranker = "BAAI/bge-reranker-v2-m3"
+reranker_revision = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+generator = "qwen2.5:14b-instruct-q4_K_M"
+device = "auto"
+max_sequence_length = 1024
+embedding_batch_size = 8
+reranker_batch_size = 4
+
+[retrieval]
+candidates = 40
+top_n = 5
+hybrid = false
+
+[query]
+# Aliases come from the RU/EN Skyrim display-name export.
+mode = "aliases"
+rerank_language = "original"
+clarify_unresolved = true
+
+[generation]
+backend = "ollama"
+evidence_policy = "precise_v2"
+verify_literals = true
+verify_answer_format = true
+official_names = true
+temperature = 0.0
+context_window = 8192
+max_output_tokens = 1024
+timeout_seconds = 600
+history_turns = 4
+
+[generation.api]
+base_url = "https://api.deepseek.com/v1"
+model = "deepseek-flash"
+selectable_models = ["deepseek-flash", "deepseek-v4-pro"]
+thinking = "disabled"
+
+[ui]
+host = "127.0.0.1"
+port = 7860
+share = false

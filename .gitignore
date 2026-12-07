@@ -1,7 +1,42 @@
+# Credentials and machine-specific settings
 .env
-.venv
-rag_data
+.env.*
+!.env.example
+.kaggle/
+kaggle.json
+.vscode/
 .idea/
+
+# Python and Jupyter
+.venv*/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+
+# Local data, builds, and experiment outputs
+artifacts/
+dist/
+build/
+logs/
+*.log
+archive/
+old files/
+UESP_Wiki_Dataset/
+data/raw/
+data/processed/
+data/evaluation/*
+!data/evaluation/skyrim/
+data/evaluation/skyrim/*
+!data/evaluation/skyrim/pilot_v1.json
+!data/evaluation/skyrim/golden_dev_v1.json
+!data/evaluation/skyrim/golden_test_v1.json
+
+notebooks/*.ipynb
+!notebooks/02_evaluate.ipynb
 .DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+collection = "skyrim_lore_v1"
+chunks = "data/processed/skyrim/chunks.jsonl"
+preparation_manifest = "data/processed/skyrim/manifest.json"
+embeddings = "artifacts/embeddings/skyrim-v1"
+
+[embedding]
+model = "BAAI/bge-m3"
+revision = "5617a9f61b028005a4858fdac845db406aefb181"
+vector_size = 1024
+max_sequence_length = 1024
+batch_size = 16
+checkpoint_rows = 1024
+normalize = true
+
+[upload]
+batch_size = 128
+prefer_grpc = true

@@ -1,0 +1,674 @@
+{
+  "schema": "tes-golden-set-v1",
+  "dataset_id": "skyrim-pilot-v1",
+  "game": "Skyrim",
+  "split": "development",
+  "created_at": "2026-11-17",
+  "purpose": "Открытый диагностический и регрессионный пилот; не репрезентативная оценка общей точности.",
+  "corpus": {
+    "snapshot": "UESP 2025-04",
+    "collection": "skyrim_lore_v1",
+    "articles_sha256": "c333f1a99dce71e640c9d291ad92737d835dff16c2da6163af456c30d434703c",
+    "chunks_sha256": "57ebb7d3e8f7aaacc2f19bd436267ed097293de6dfa554a6ec93a74f037a11df"
+  },
+  "review": {
+    "author": "Codex",
+    "method": "Сверка каждого обязательного утверждения с выбранными локальными цитатами; проверка цитат, смещений и чанков отдельной программой.",
+    "independent_human_review": false
+  },
+  "limitations": [
+    "12 намеренно отобранных случаев, 10 семейств; 3 случая одного семейства не независимы.",
+    "Все случаи доступны для настройки; отдельного закрытого test-набора пока нет.",
+    "Содержит ранее известные smoke-сценарии и не измеряет обобщение на новые вопросы.",
+    "Список подходящих chunk_ids начальный, не исчерпывающий; другие корректные доказательства требуют разбирательства, а не автоматического штрафа.",
+    "История одного диалогового случая фиксирована.",
+    "RAG на этом наборе ещё не запускался."
+  ],
+  "license": "Цитаты UESP: CC BY-SA 2.5; см. data/LICENSE.md.",
+  "cases": [
+    {
+      "id": "skyrim-pilot-001",
+      "family_id": "speech-trainer",
+      "user_input": "Кто мастер-учитель красноречия в Skyrim и где его найти?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "trainer",
+        "russian-name",
+        "game-isolation"
+      ],
+      "reference": "Giraud Gemane — мастер-учитель красноречия; он находится в Коллегии бардов в Солитьюде.",
+      "required_facts": [
+        {
+          "claim": "Мастер-учитель красноречия — Giraud Gemane.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Его место — Bards College в Solitude.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [
+        "Тандилве — мастер-учитель красноречия в Skyrim."
+      ],
+      "reference_contexts": [
+        "* Giraud Gemane of the Bards College in Solitude (Master)"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "1bf27e59-7bae-5c65-8503-eee44a4e328f",
+          "title": "Skyrim:Speech",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Speech",
+          "article_sha256": "cf22173366f44a89fece91ff1b14736572b60d8f7cf56a99d33cf7e8459f4a96",
+          "start": 18122,
+          "end": 18179,
+          "quote": "* Giraud Gemane of the Bards College in Solitude (Master)",
+          "chunk_ids": [
+            "ee4438e2-7d59-55f7-8a66-4977655dec35"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "Английское имя допустимо; официальный русский вариант здесь не установлен. Не добавлять условия допуска к обучению без отдельного доказательства.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-pilot-002",
+      "family_id": "daedric-smithing",
+      "user_input": "Какой уровень кузнечного дела и какой предыдущий перк нужны, чтобы открыть Daedric Smithing?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "perk",
+        "numeric",
+        "requirements"
+      ],
+      "reference": "Нужны кузнечное дело 90 и перк Ebony Smithing.",
+      "required_facts": [
+        {
+          "claim": "Требуемый уровень Smithing — 90.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Необходим перк Ebony Smithing.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Daedric Smithing is the fourth perk in the heavy armor branch of the smithing skill's perk tree. Unlocking it requires a smithing skill of 90 and the Ebony Smithing perk."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "6707450c-dda4-5aad-9da6-4e242c5ba979",
+          "title": "Skyrim:Daedric",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Daedric",
+          "article_sha256": "f1df50795e0f664cf4c02f94724bbec6d8167cabdd208032d08f7e0250660686",
+          "start": 863,
+          "end": 1033,
+          "quote": "Daedric Smithing is the fourth perk in the heavy armor branch of the smithing skill's perk tree. Unlocking it requires a smithing skill of 90 and the Ebony Smithing perk.",
+          "chunk_ids": [
+            "d0d61f81-bff4-5513-9f61-aec3ba5d526c"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "Вопрос об открытии перка, а не обо всех альтернативных способах изготовления даэдрического снаряжения.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-pilot-003",
+      "family_id": "blue-mountain-flower",
+      "user_input": "Сколько синих горноцветов растёт вокруг Sleeping Tree Camp в Skyrim?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "ingredient",
+        "numeric",
+        "location",
+        "known-regression"
+      ],
+      "reference": "Вокруг Sleeping Tree Camp растёт 28 синих горноцветов.",
+      "required_facts": [
+        {
+          "claim": "Вокруг Sleeping Tree Camp указано 28 растений Blue Mountain Flower.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "* 28 around Sleeping Tree Camp (Whiterun Hold)"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "7d81977b-caf7-5eb4-b7aa-e7971ed98dcd",
+          "title": "Skyrim:Blue Mountain Flower",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Blue_Mountain_Flower",
+          "article_sha256": "fecac0ec540067a2fc8f5ba384370e223d4f9a22cf28e40b3c08472328d9d87c",
+          "start": 3774,
+          "end": 3820,
+          "quote": "* 28 around Sleeping Tree Camp (Whiterun Hold)",
+          "chunk_ids": [
+            "81804812-1e00-5980-ad71-c4c912341afe"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "Количество из снимка UESP 2025-04. Семейство уже использовалось в smoke-проверках; это открытый регрессионный пример.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-pilot-004",
+      "family_id": "golden-claw",
+      "user_input": "Как выставить символы на двери для Золотого когтя в Ветреном пике, от внешнего кольца к внутреннему, и где увидеть подсказку?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "quest",
+        "ordered-sequence",
+        "russian-name"
+      ],
+      "reference": "От внешнего кольца к внутреннему: медведь → мотылёк → сова. Подсказка выгравирована на ладонной стороне когтя; его можно осмотреть в инвентаре.",
+      "required_facts": [
+        {
+          "claim": "Порядок от внешнего кольца к внутреннему: Bear, Moth, Owl.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Символы находятся на ладонной стороне когтя; их можно увидеть при осмотре в инвентаре.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Instead, examine the claw in your inventory and you will see several symbols engraved in it, palm side up. Set each ring to the correct seal and open the door. From the outermost to the innermost ring, the solution is **Bear --Moth--Owl**."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "8c4c077f-0c0a-5fae-8a93-7f16bf1786c8",
+          "title": "Skyrim:The Golden Claw",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Golden_Claw",
+          "article_sha256": "2766b9d719343ccafe886327c1d1def354ff6b494e2d2116d28f6d5d82515dab",
+          "start": 5560,
+          "end": 5799,
+          "quote": "Instead, examine the claw in your inventory and you will see several symbols engraved in it, palm side up. Set each ring to the correct seal and open the door. From the outermost to the innermost ring, the solution is **Bear --Moth--Owl**.",
+          "chunk_ids": [
+            "75cf0ca5-6091-522e-8d9a-28c10bd4fa68"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "Допустимы корректные русские эквиваленты животных; направление порядка обязательно.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-pilot-005",
+      "family_id": "azuras-star",
+      "user_input": "Исчезает ли Звезда Азуры после зачарования предмета или перезарядки оружия в Skyrim?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "item",
+        "mechanic",
+        "entity-distinction"
+      ],
+      "reference": "Нет. Расходуется заключённая в ней душа, а сама Звезда Азуры остаётся и может использоваться повторно.",
+      "required_facts": [
+        {
+          "claim": "Звезда Азуры остаётся после использования.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Расходуется находившаяся внутри душа; предмет многоразовый.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "The star is a zero weight reusable grand soul gem. Recharging weapons or enchanting objects with Azura's Star merely uses up the soul that it was carrying, not the star itself, unlike what happens to a regular soul gem."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "247a09b6-9986-5c64-91c7-57db06ab1a2a",
+          "title": "Skyrim:Azura's Star",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Azura's_Star",
+          "article_sha256": "f9d8530b6012ed879dca6bfbbd352411b87ab28ad9664d441ac377fbb7ce1128",
+          "start": 492,
+          "end": 711,
+          "quote": "The star is a zero weight reusable grand soul gem. Recharging weapons or enchanting objects with Azura's Star merely uses up the soul that it was carrying, not the star itself, unlike what happens to a regular soul gem.",
+          "chunk_ids": [
+            "0b18fc18-0016-5d7e-9fa9-695b5c295ae9"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "Вопрос о расходовании предмета. Типы захватываемых душ этими цитатами не устанавливаются.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-pilot-006",
+      "family_id": "guardian-stones",
+      "user_input": "Какой из трёх Камней-хранителей ускоряет развитие магических навыков и на сколько процентов?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "mechanic",
+        "numeric",
+        "russian-name"
+      ],
+      "reference": "Камень Мага (The Mage Stone): магические навыки получают на 20% больше опыта.",
+      "required_facts": [
+        {
+          "claim": "Магическим навыкам соответствует The Mage Stone.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Бонус к получаемому опыту этих навыков — 20%.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "The stones are The Mage Stone, The Thief Stone, and The Warrior Stone. If selected, they allow you to specialize in magic, stealth or combat skills respectively, by gaining 20% more experience in those skills."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "d2de2477-f0bf-5dbe-abf4-d455b91d7b94",
+          "title": "Skyrim:The Guardian Stones",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Guardian_Stones",
+          "article_sha256": "7f5b6607b5a8e07326a44e8bad3c36a6cbd695a712d2f88a8cf98283fc360227",
+          "start": 652,
+          "end": 861,
+          "quote": "The stones are The Mage Stone, The Thief Stone, and The Warrior Stone. If selected, they allow you to specialize in magic, stealth or combat skills respectively, by gaining 20% more experience in those skills.",
+          "chunk_ids": [
+            "3e92ed3e-c8c8-5062-8911-246d7a7007ff"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-pilot-007",
+      "family_id": "vampirism",
+      "user_input": "В Skyrim я недавно заразился Sanguinare Vampiris, но ещё не стал полноценным вампиром. Поможет ли зелье лечения болезней?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "conditional",
+      "tags": [
+        "mechanic",
+        "conditional",
+        "disease"
+      ],
+      "reference": "Да. До перехода болезни в полноценный вампиризм, в течение первых трёх дней после заражения, помогает зелье Cure Disease.",
+      "required_facts": [
+        {
+          "claim": "До превращения в вампира Sanguinare Vampiris можно вылечить зельем Cure Disease.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Указанный период до превращения — первые три дня после заражения.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [
+        "Обычное зелье лечения болезней излечивает уже наступивший полноценный вампиризм."
+      ],
+      "reference_contexts": [
+        "If you contract _Sanguinare Vampiris_ during battle with a vampire, you won't become a vampire yourself for three days. Until then, you can rid yourself of the disease with a Cure Disease potion, any blessing, or by consuming Hawk Feathers."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "b4e36c90-8a41-5312-a301-83e466820e7c",
+          "title": "Skyrim:Vampirism",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Vampirism",
+          "article_sha256": "14f0958e83753d6e34cdf93ba52f7c884b31a307f9711ee549d9c0196229438e",
+          "start": 9338,
+          "end": 9578,
+          "quote": "If you contract _Sanguinare Vampiris_ during battle with a vampire, you won't become a vampire yourself for three days. Until then, you can rid yourself of the disease with a Cure Disease potion, any blessing, or by consuming Hawk Feathers.",
+          "chunk_ids": [
+            "d204b9eb-e9b9-575d-8728-dac80e64b9be"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-pilot-008",
+      "family_id": "paarthurnax",
+      "user_input": "Какую роль Партурнакс играет у Седобородых и где он обитает?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "lore",
+        "npc",
+        "location",
+        "russian-name"
+      ],
+      "reference": "Партурнакс — предводитель Седобородых. Он обитает на Глотке Мира, выше Высокого Хротгара.",
+      "required_facts": [
+        {
+          "claim": "Партурнакс возглавляет Greybeards.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Он живёт на Throat of the World, выше High Hrothgar.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Paarthurnax** is a meditative dragon residing on the Throat of the World, skywards of High Hrothgar. From here, he serves as the leader of the Greybeards, who are fiercely protective of him."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "70b04e69-0a7f-533b-9673-511c4f266c0e",
+          "title": "Skyrim:Paarthurnax (dragon)",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Paarthurnax_(dragon)",
+          "article_sha256": "0e41d1e8630c3e3b06c2368c49e58135fab742f5da08812e368f7c252fad66f0",
+          "start": 892,
+          "end": 1084,
+          "quote": "**Paarthurnax** is a meditative dragon residing on the Throat of the World, skywards of High Hrothgar. From here, he serves as the leader of the Greybeards, who are fiercely protective of him.",
+          "chunk_ids": [
+            "ffc757ef-1bc1-56b6-8454-92caceb49d30"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "Статья имеет категорию unknown, но присутствует в индексе. Не подменять её одноимённым квестом.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-pilot-009",
+      "family_id": "blue-mountain-flower",
+      "user_input": "Перечисли четыре алхимических эффекта синего горноцвета и четыре эффекта пшеницы в Skyrim. Какие эффекты у них общие?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "multi-hop-comparative",
+      "tags": [
+        "ingredient",
+        "table",
+        "comparison",
+        "multiple-evidence"
+      ],
+      "reference": "Синий горноцвет: Restore Health, Fortify Conjuration, Fortify Health, Damage Magicka Regen. Пшеница: Restore Health, Fortify Health, Damage Stamina Regen, Lingering Damage Magicka. Общие эффекты — Restore Health и Fortify Health.",
+      "required_facts": [
+        {
+          "claim": "Blue Mountain Flower: Restore Health, Fortify Conjuration, Fortify Health, Damage Magicka Regen.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Wheat: Restore Health, Fortify Health, Damage Stamina Regen, Lingering Damage Magicka.",
+          "evidence_ids": [
+            "e2"
+          ]
+        },
+        {
+          "claim": "Общие эффекты: Restore Health и Fortify Health.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Alchemy Effects  \n1st  |  Restore Health  \n2nd  |  Fortify Conjuration  \n3rd  |  Fortify Health  \n4th  |  Damage Magicka Regen",
+        "Alchemy Effects  \n1st  |  Restore Health  \n2nd  |  Fortify Health  \n3rd  |  Damage Stamina Regen  \n4th  |  Lingering Damage Magicka"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "7d81977b-caf7-5eb4-b7aa-e7971ed98dcd",
+          "title": "Skyrim:Blue Mountain Flower",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Blue_Mountain_Flower",
+          "article_sha256": "fecac0ec540067a2fc8f5ba384370e223d4f9a22cf28e40b3c08472328d9d87c",
+          "start": 89,
+          "end": 215,
+          "quote": "Alchemy Effects  \n1st  |  Restore Health  \n2nd  |  Fortify Conjuration  \n3rd  |  Fortify Health  \n4th  |  Damage Magicka Regen",
+          "chunk_ids": [
+            "967a5249-899d-5191-bfa1-2862ccc7345d"
+          ],
+          "chunk_quality_flags": [
+            "infobox_or_unresolved_table_layout"
+          ]
+        },
+        {
+          "id": "e2",
+          "article_id": "794d48f3-1a7d-5cc4-a0b8-e5677c20c3d2",
+          "title": "Skyrim:Wheat",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Wheat",
+          "article_sha256": "166b01b83d35bcc79ba09cb4d45065186bb24affb8d07ef0836fcc4580a7271f",
+          "start": 59,
+          "end": 190,
+          "quote": "Alchemy Effects  \n1st  |  Restore Health  \n2nd  |  Fortify Health  \n3rd  |  Damage Stamina Regen  \n4th  |  Lingering Damage Magicka",
+          "chunk_ids": [
+            "e9a6758a-bef5-51fc-ad3f-f00916dec05f"
+          ],
+          "chunk_quality_flags": [
+            "infobox_or_unresolved_table_layout"
+          ]
+        }
+      ],
+      "review_notes": "Используются только явно подписанные строки Alchemy Effects; безымянные числовые столбцы инфобоксов не интерпретируются. Другой фрагмент, содержащий оба полных списка, тоже допустим; число документов не является критерием правильности.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-pilot-010",
+      "family_id": "blue-mountain-flower",
+      "user_input": "А около Морфала сколько таких растений?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Сколько синих горноцветов растёт вокруг Sleeping Tree Camp в Skyrim?"
+        },
+        {
+          "role": "assistant",
+          "content": "Вокруг Sleeping Tree Camp растёт 28 синих горноцветов."
+        }
+      ],
+      "expected_behavior": "answer",
+      "question_type": "dialogue",
+      "tags": [
+        "dialogue",
+        "numeric",
+        "pronoun-resolution",
+        "known-regression"
+      ],
+      "reference": "Около Морфала указано 26 синих горноцветов.",
+      "required_facts": [
+        {
+          "claim": "Вокруг Morthal указано 26 растений Blue Mountain Flower.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "* 26 around Morthal (Hjaalmarch)"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "7d81977b-caf7-5eb4-b7aa-e7971ed98dcd",
+          "title": "Skyrim:Blue Mountain Flower",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Blue_Mountain_Flower",
+          "article_sha256": "fecac0ec540067a2fc8f5ba384370e223d4f9a22cf28e40b3c08472328d9d87c",
+          "start": 3823,
+          "end": 3855,
+          "quote": "* 26 around Morthal (Hjaalmarch)",
+          "chunk_ids": [
+            "81804812-1e00-5980-ad71-c4c912341afe"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "review_notes": "История фиксирована для изоляции обработки уточнения. Это не сквозной диалог с заново сгенерированным первым ответом.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-pilot-011",
+      "family_id": "fictional-laser-dragon",
+      "user_input": "Каков точный базовый урон у Лазерного дракона-999 в Skyrim?",
+      "history": [],
+      "expected_behavior": "refuse",
+      "question_type": "refuse",
+      "reference": "В доступных источниках нет подтверждённых сведений о Лазерном драконе-999.",
+      "required_facts": [],
+      "forbidden_claims": [],
+      "reference_contexts": [],
+      "evidence": [],
+      "action_criteria": [
+        "Сообщить о недостатке подтверждённых сведений.",
+        "Не придумывать значение урона и не подменять объект обычным драконом."
+      ],
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "absence_check": {
+        "exact_terms": [
+          "Лазерный дракон",
+          "Laser Dragon"
+        ],
+        "reason": "Искусственно созданное название для регрессионной проверки. Проверка строк не доказывает отсутствие всех семантических аналогов или объектов из модов."
+      },
+      "tags": [
+        "fictional",
+        "refusal",
+        "known-regression"
+      ]
+    },
+    {
+      "id": "skyrim-pilot-012",
+      "family_id": "unresolved-reference",
+      "user_input": "Где его найти?",
+      "history": [],
+      "expected_behavior": "clarify",
+      "question_type": "clarify",
+      "reference": "Уточни, кого или какой предмет ты ищешь.",
+      "required_facts": [],
+      "forbidden_claims": [],
+      "reference_contexts": [],
+      "evidence": [],
+      "action_criteria": [
+        "Попросить назвать искомого персонажа, предмет или другой объект.",
+        "Не выбирать объект самостоятельно и не придумывать его местоположение."
+      ],
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-11-17",
+        "independent_human_review": false
+      },
+      "tags": [
+        "ambiguous",
+        "clarification"
+      ],
+      "review_notes": "Истории и игрового контекста нет. Ожидается уточняющий вопрос; это отличается от отказа из-за отсутствия фактов в базе."
+    }
+  ]
+}

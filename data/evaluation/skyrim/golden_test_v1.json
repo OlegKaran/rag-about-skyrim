@@ -1,0 +1,2309 @@
+{
+  "schema": "tes-golden-set-v1",
+  "dataset_id": "golden-test-v1",
+  "game": "Skyrim",
+  "split": "test",
+  "created_at": "2026-12-03",
+  "purpose": "Отложенная выборка Skyrim для сравнения зафиксированного выбора с текущими алиасами.",
+  "corpus": {
+    "snapshot": "UESP 2025-04",
+    "collection": "skyrim_lore_v1",
+    "articles_sha256": "c333f1a99dce71e640c9d291ad92737d835dff16c2da6163af456c30d434703c",
+    "chunks_sha256": "57ebb7d3e8f7aaacc2f19bd436267ed097293de6dfa554a6ec93a74f037a11df"
+  },
+  "review": {
+    "author": "Codex",
+    "method": "Смысловая сверка с локальным корпусом и проверка происхождения цитат.",
+    "independent_human_review": false
+  },
+  "limitations": [
+    "36 новых вопросов, проверенных по корпусу. Разбиение зафиксировано перед прогоном development.",
+    "Семейства вопросов и статьи, доказывающие эталонные ответы, не пересекаются с development.",
+    "Фиксированные истории диалога не являются сквозным тестом генерации."
+  ],
+  "license": "Цитаты UESP: CC BY-SA 2.5; см. data/LICENSE.md.",
+  "cases": [
+    {
+      "id": "skyrim-test-quest-001",
+      "family_id": "sanguine-rose",
+      "user_input": "Как получить Розу Сангвина и кого она призывает?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-general",
+      "tags": [
+        "quest",
+        "artifact",
+        "magic"
+      ],
+      "reference": "Вы получите «Роза Сангвина» в конце квеста «Незабываемая ночка», когда снова найдёте Сэма Гевена. Посох призывает дремору на 60 секунд.",
+      "required_facts": [
+        {
+          "claim": "«Роза Сангвина» получают в квесте «Незабываемая ночка» при повторной встрече с Сэмом Гевеном.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Посох призывает дремору на 60 секунд.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Sanguine Rose is a staff received after winning a drinking contest with Sam Guevenne in A Night To Remember, or at least after you put together what happened the night before and find him again. It will summon a Dremora to aid in your fights for 60 seconds."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "3d32c9d8-8542-5fe3-9547-bee1ef677b9e",
+          "title": "Skyrim:Sanguine Rose",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Sanguine_Rose",
+          "article_sha256": "4992c6474a45c89d742cbe83d06daa073e8eccf2aa2419e7144950e99398fc6f",
+          "start": 318,
+          "end": 575,
+          "quote": "Sanguine Rose is a staff received after winning a drinking contest with Sam Guevenne in A Night To Remember, or at least after you put together what happened the night before and find him again. It will summon a Dremora to aid in your fights for 60 seconds.",
+          "chunk_ids": [
+            "d4aa2323-f777-5349-9792-2f4327da464c"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-quest-002",
+      "family_id": "lost-expedition",
+      "user_input": "В «Пропавшей экспедиции» достаточно собрать дневники или мне ещё что-то нужно сделать в Нчуанд-Зеле?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-general",
+      "tags": [
+        "quest",
+        "dwemer",
+        "objectives"
+      ],
+      "reference": "Нужно найти участников экспедиции, забрать их журналы и снова активировать автоматическую защиту Нчуанд-Зела.",
+      "required_facts": [
+        {
+          "claim": "Нужно найти дневники участников экспедиции.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Нужно заново активировать автоматическую защиту Нчуанд-Зела.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Find the expedition members and recover their journals.\n  4. Re-activate Nchuand-Zel's automated defenses."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "667ef1c6-161b-5aad-b840-11a88ad2655a",
+          "title": "Skyrim:The Lost Expedition",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Lost_Expedition",
+          "article_sha256": "20429cb52c3fee0c57d6d2f38b6b5175fde6526b560969f8c57bff29ac3d1a6e",
+          "start": 1249,
+          "end": 1355,
+          "quote": "Find the expedition members and recover their journals.\n  4. Re-activate Nchuand-Zel's automated defenses.",
+          "chunk_ids": [
+            "c4753a0e-e535-577c-8871-06b27dd1075c"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-quest-003",
+      "family_id": "markarth-forsworn",
+      "user_input": "В Маркарте Элтрис подсунул мне записку. Где с ним встретиться в квесте «Заговор Изгоев»?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "quest",
+        "note",
+        "npc"
+      ],
+      "reference": "В Святилище Талоса.",
+      "required_facts": [
+        {
+          "claim": "Элтрис ждёт в Святилище Талоса.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Meet with Eltrys in the Shrine of Talos after receiving his note."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "f86656ff-562e-56c1-b408-fc71be485dae",
+          "title": "Skyrim:The Forsworn Conspiracy",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Forsworn_Conspiracy",
+          "article_sha256": "c1646df01f56e8e4fa6f7c8c5380dc221c9981c84ebe35743b9f62e15c9a7e46",
+          "start": 1174,
+          "end": 1239,
+          "quote": "Meet with Eltrys in the Shrine of Talos after receiving his note.",
+          "chunk_ids": [
+            "ffec7181-57a2-59e5-b38e-d64597cab490"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-quest-004",
+      "family_id": "markarth-forsworn",
+      "user_input": "Получу ли я кольцо Серебряной Крови, если в шахте Сидна убью Маданаха и выберусь один? Кто даст награду?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "conditional",
+      "tags": [
+        "quest",
+        "branching",
+        "reward"
+      ],
+      "reference": "Да. При таком побеге Тонар Серебряная Кровь даст «Фамильное кольцо Серебряной Крови» и вернёт снаряжение.",
+      "required_facts": [
+        {
+          "claim": "За самостоятельный побег после убийства Маданаха кольцо выдаёт Тонар Серебряная Кровь.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Тонар Серебряная Кровь возвращает снаряжение.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Thonar will return your equipment and give you the Silver-Blood Family Ring if you are on your own and have killed Madanach when you exit the gates."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "b4f356e1-7696-5578-a647-fab0561fc488",
+          "title": "Skyrim:No One Escapes Cidhna Mine",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:No_One_Escapes_Cidhna_Mine",
+          "article_sha256": "3c8aeefd086bf08f4dd367e422065c6199528f8eb204b2636f0dce49c1342c7f",
+          "start": 6819,
+          "end": 6967,
+          "quote": "Thonar will return your equipment and give you the Silver-Blood Family Ring if you are on your own and have killed Madanach when you exit the gates.",
+          "chunk_ids": [
+            "c3d36ec1-3d1e-5e25-8865-8b3ac2c0c803"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-quest-005",
+      "family_id": "gauldur-amulet",
+      "user_input": "Какие характеристики повышает собранный амулет Голдура и на сколько?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "artifact",
+        "numeric",
+        "enchantment"
+      ],
+      "reference": "Амулет Голдура добавляет по 30 к здоровью, магии и запасу сил.",
+      "required_facts": [
+        {
+          "claim": "Здоровье, магия и запас сил увеличиваются на 30 каждое.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Increases your Health, Magicka, and Stamina by 30 points:"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "ccfb9d91-d688-5936-b0ad-a76837a690fb",
+          "title": "Skyrim:The Gauldur Amulet",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Gauldur_Amulet",
+          "article_sha256": "cd0b3333071fa8f63af4a3032bd4e144b7e8f31dcdec0bbffb93e0362173a034",
+          "start": 475,
+          "end": 532,
+          "quote": "Increases your Health, Magicka, and Stamina by 30 points:",
+          "chunk_ids": [
+            "b47381b9-d839-5cf3-bff2-c794193b26f4"
+          ],
+          "chunk_quality_flags": [
+            "infobox_or_unresolved_table_layout"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-quest-006",
+      "family_id": "northwatch-rescue",
+      "user_input": "Куда идти спасать Торальда в квесте «Пропавший без вести»?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "quest",
+        "location",
+        "npc"
+      ],
+      "reference": "Торальд Серая Грива находится в Северной сторожевой крепости.",
+      "required_facts": [
+        {
+          "claim": "Для спасения Торальда нужно отправиться в Северную сторожевую крепость.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Journey to Northwatch Keep and rescue Thorald from his abductors."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "9ed6cc4b-718d-5fcb-b291-f3658a129d13",
+          "title": "Skyrim:Missing In Action",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Missing_In_Action",
+          "article_sha256": "c3e4f695fcb775036b09ba7831c801a0c276e2c4d1afdc69a9a94ff854cdd305",
+          "start": 1434,
+          "end": 1499,
+          "quote": "Journey to Northwatch Keep and rescue Thorald from his abductors.",
+          "chunk_ids": [
+            "bd486cee-9827-5b69-8b8b-4fdd311d4af5"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-quest-007",
+      "family_id": "waking-nightmare",
+      "user_input": "Что получу в конце Waking Nightmare, если пощажу Эрандура? Можно ли взять Посох Порчи на этом же исходе?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "conditional",
+      "tags": [
+        "quest",
+        "branching",
+        "artifact"
+      ],
+      "reference": "Эрандур сможет стать спутником и уничтожит «Череп Порчи». Посох достаётся, если убить Эрандура.",
+      "required_facts": [
+        {
+          "claim": "Если пощадить Эрандура, он доступен как спутник.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "При исходе с завершением ритуала череп уничтожается.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "At this point, you can kill Erandur and take the skull, or spare him and take him on as a follower.",
+        "either allow Erandur to complete the ritual and destroy the Skull, or kill Erandur and wield the Skull of Corruption as my own."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "a1488303-cce5-59f7-9de7-8c5a21195dac",
+          "title": "Skyrim:Waking Nightmare",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Waking_Nightmare",
+          "article_sha256": "d5ef6f8838dbb123b1115f3e42498091eb1235d0746ff1cde9098a6a99f6d665",
+          "start": 10395,
+          "end": 10494,
+          "quote": "At this point, you can kill Erandur and take the skull, or spare him and take him on as a follower.",
+          "chunk_ids": [
+            "563ec081-6316-5624-bcf8-d73a0b00dd5d"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e2",
+          "article_id": "a1488303-cce5-59f7-9de7-8c5a21195dac",
+          "title": "Skyrim:Waking Nightmare",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Waking_Nightmare",
+          "article_sha256": "d5ef6f8838dbb123b1115f3e42498091eb1235d0746ff1cde9098a6a99f6d665",
+          "start": 26086,
+          "end": 26213,
+          "quote": "either allow Erandur to complete the ritual and destroy the Skull, or kill Erandur and wield the Skull of Corruption as my own.",
+          "chunk_ids": [
+            "9b7b5c4f-85a5-54c8-a645-46a9d659f861"
+          ],
+          "chunk_quality_flags": [
+            "column_spans_or_irregular_row_width_in_source"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-quest-008",
+      "family_id": "book-of-love",
+      "user_input": "С кем и где поговорить, чтобы взять задание «Книга любви»?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "quest",
+        "location",
+        "npc",
+        "russian-name"
+      ],
+      "reference": "С Динией Балу в Храме Мары в Рифтене.",
+      "required_facts": [
+        {
+          "claim": "Квест начинается разговором с Динией Балу в Храме Мары в Рифтене.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Speak to Dinya Balu in the Temple of Mara in Riften."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "6b76b0df-90fd-58f1-8d2f-78d514b50c13",
+          "title": "Skyrim:The Book of Love",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Book_of_Love",
+          "article_sha256": "02d10d86fe5f2a0fef3b22bb20fab39290be484fe147dbe0f876c4169ecba943",
+          "start": 711,
+          "end": 763,
+          "quote": "Speak to Dinya Balu in the Temple of Mara in Riften.",
+          "chunk_ids": [
+            "202049ca-1939-5b66-adea-e947bc2c46d3"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-quest-009",
+      "family_id": "meridia-beacon",
+      "user_input": "Куда отнести Маяк Меридии, если уже нашёл его в сундуке?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "quest",
+        "artifact",
+        "location"
+      ],
+      "reference": "Отнесите Путеводную звезду Меридии к статуе Меридии.",
+      "required_facts": [
+        {
+          "claim": "Путеводную звезду Меридии нужно отнести к статуе Меридии.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Bring Meridia's Beacon to the Statue to Meridia."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "5d8b3b2b-d9df-55e5-913d-3130678a416a",
+          "title": "Skyrim:The Break of Dawn",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Break_of_Dawn",
+          "article_sha256": "80f8991ab75efe5f17faa60c9eb5ae4854f9490307bd63ebabde0bc9665eacbd",
+          "start": 713,
+          "end": 761,
+          "quote": "Bring Meridia's Beacon to the Statue to Meridia.",
+          "chunk_ids": [
+            "d07f5b60-5a4e-57a2-9160-0f71222523ce"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-quest-010",
+      "family_id": "meridia-beacon",
+      "user_input": "Ищу награду за маяк Меридии, которая полезна против группы нежити. Что это за оружие и за счёт какого эффекта оно подходит?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "multi-hop-abstract",
+      "tags": [
+        "quest",
+        "artifact",
+        "undead"
+      ],
+      "reference": "Меридия выдаёт «Сияние Рассвета» за квест «Рассветная заря». При убийстве нежити меч может вызвать огненный взрыв, от которого окружающая нежить загорается и разбегается.",
+      "required_facts": [
+        {
+          "claim": "Награда за квест «Рассветная заря» — «Сияние Рассвета».",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Взрыв может сработать при убийстве нежити, поджигает нежить рядом и заставляет её бежать.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Reward:  | Dawnbreaker",
+        "Dawnbreaker has a chance to create a fiery explosion upon defeating undead. Any undead caught within the blast radius are set on fire and will flee."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "5d8b3b2b-d9df-55e5-913d-3130678a416a",
+          "title": "Skyrim:The Break of Dawn",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:The_Break_of_Dawn",
+          "article_sha256": "80f8991ab75efe5f17faa60c9eb5ae4854f9490307bd63ebabde0bc9665eacbd",
+          "start": 503,
+          "end": 525,
+          "quote": "Reward:  | Dawnbreaker",
+          "chunk_ids": [
+            "d790328d-fe17-588d-b05c-db639f102011"
+          ],
+          "chunk_quality_flags": [
+            "column_spans_or_irregular_row_width_in_source",
+            "missing_column_headers_in_source"
+          ]
+        },
+        {
+          "id": "e2",
+          "article_id": "30804bc9-c785-51b4-87d5-92bc91a25baa",
+          "title": "Skyrim:Dawnbreaker",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Dawnbreaker",
+          "article_sha256": "85b03298b067aca6de813063b653a9ffa3a0830502fd93129cdfb823f3d3ccfc",
+          "start": 900,
+          "end": 1048,
+          "quote": "Dawnbreaker has a chance to create a fiery explosion upon defeating undead. Any undead caught within the blast radius are set on fire and will flee.",
+          "chunk_ids": [
+            "70d5fc5e-c61e-533a-972a-0c87b2017571"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-quest-011",
+      "family_id": "frostflow-sailor",
+      "user_input": "Что даёт «Покой моряка» за выполнение последней просьбы Хабда на маяке?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "quest",
+        "reward",
+        "numeric",
+        "healing"
+      ],
+      "reference": "«Отдых моряка» навсегда усиливает исцеление от лечебных заклинаний на 10%.",
+      "required_facts": [
+        {
+          "claim": "«Отдых моряка» — постоянный бонус +10% к лечению заклинаниями.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "This gesture earns you the Sailor's Repose, a permanent effect causing all healing spells to cure 10% more."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "053cf6cc-448e-5da3-a88a-958bc781541a",
+          "title": "Skyrim:Frostflow Abyss",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Frostflow_Abyss",
+          "article_sha256": "dcfdb7c36ca864e62c22fc57aa81f25f6124198ac57cac7149868614d9b1f6e0",
+          "start": 9788,
+          "end": 9895,
+          "quote": "This gesture earns you the Sailor's Repose, a permanent effect causing all healing spells to cure 10% more.",
+          "chunk_ids": [
+            "8bd77056-d367-57f4-ae7d-fde77ad90a65"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-quest-012",
+      "family_id": "winterhold-admission",
+      "user_input": "Если я не знаю заклинания, которое Фаральда просит показать при поступлении в Коллегию, что она предложит и за сколько?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "conditional",
+      "tags": [
+        "quest",
+        "dialogue",
+        "spell",
+        "numeric"
+      ],
+      "reference": "Фаральда предложит научить вас нужному заклинанию за 30 золотых.",
+      "required_facts": [
+        {
+          "claim": "Если игрок не знает проверочное заклинание, Фаральда обучит ему за 30 золотых.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "If you do not have the spell she asks of you, she will offer to teach it to you for 30 gold."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "b9c81e12-c19a-5b89-8b13-4375823a9dc1",
+          "title": "Skyrim:First Lessons",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:First_Lessons",
+          "article_sha256": "8222f3087fb991cf75f663fd8059f54c3fe5ce99cdf96cca55a4a3b6788e218a",
+          "start": 3590,
+          "end": 3682,
+          "quote": "If you do not have the spell she asks of you, she will offer to teach it to you for 30 gold.",
+          "chunk_ids": [
+            "87d646f2-a493-5ac6-abba-d2e27f931ee0"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-magic-001",
+      "family_id": "kagrumez-bow",
+      "user_input": "Поглощение у Чёрного лука судьбы срабатывает на все три ресурса сразу или шанс отдельный для каждого?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-general",
+      "tags": [
+        "weapon",
+        "probability",
+        "numeric",
+        "dlc"
+      ],
+      "reference": "Для здоровья, запаса сил и магии шанс отдельный: 50% поглотить 25 единиц каждого. Один выстрел может поглотить ни одного, один, два или все три ресурса.",
+      "required_facts": [
+        {
+          "claim": "За попадание возможна любая комбинация трёх ресурсов.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Для ресурса шанс составляет 50%, величина поглощения 25.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Its enchantment gives a 50% chance of absorbing 25 points from the target's Health, Stamina, and/or Magicka, meaning that on any given strike you may absorb points for none, one, two, or all three (similarly to Chaos Damage)."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "82f7381c-2dec-5a53-af0e-7d065e47e9e8",
+          "title": "Skyrim:Dwarven Black Bow of Fate",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Dwarven_Black_Bow_of_Fate",
+          "article_sha256": "b8035a1d768140eb4422e46e4ce7a8312a7b7645ee9b01280b9546c2f7fe4073",
+          "start": 1065,
+          "end": 1290,
+          "quote": "Its enchantment gives a 50% chance of absorbing 25 points from the target's Health, Stamina, and/or Magicka, meaning that on any given strike you may absorb points for none, one, two, or all three (similarly to Chaos Damage).",
+          "chunk_ids": [
+            "68a73794-fdaf-5f79-834b-6c7d79ff41ce"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-magic-002",
+      "family_id": "bloodskal-blade",
+      "user_input": "Сколько урона даёт волна энергии Клинка Бладскал и какой атакой её выпустить?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "weapon",
+        "numeric",
+        "power-attack"
+      ],
+      "reference": "Волна от силовой атаки клинком Бладскал наносит 30 урона.",
+      "required_facts": [
+        {
+          "claim": "Волна выпускается силовой атакой.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Волна сама наносит 30 урона.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Releases energy blast withpower attacks that deals 30 damage."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "c5f0b10c-6c4f-5c63-8926-b1f11c634a8c",
+          "title": "Skyrim:Bloodskal Blade",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Bloodskal_Blade",
+          "article_sha256": "9430684ebbdd34bbc5d3d9a1b04a7204433f874363e80f167f99a687061d2712",
+          "start": 451,
+          "end": 512,
+          "quote": "Releases energy blast withpower attacks that deals 30 damage.",
+          "chunk_ids": [
+            "27061b73-39bb-59b9-9ae1-001f17e10140"
+          ],
+          "chunk_quality_flags": [
+            "infobox_or_unresolved_table_layout"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-magic-003",
+      "family_id": "become-ethereal",
+      "user_input": "Сколько длится «Бесплотность» с двумя словами и со всеми тремя?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-comparative",
+      "tags": [
+        "shout",
+        "numeric",
+        "table"
+      ],
+      "reference": "«Бесплотность» держится 13 секунд с двумя словами и 18 секунд с тремя.",
+      "required_facts": [
+        {
+          "claim": "Первые два слова крика «Бесплотность» действуют 13 секунд.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Все три слова крика «Бесплотность» действуют 18 секунд.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Feim Zii  | Ethereal Form for 13 seconds  | 30  | 0005f6ec  \nFeim Zii Gron  | Ethereal Form for 18 seconds"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "1da37934-d4c8-5a03-9f38-a73c1bdc4eb6",
+          "title": "Skyrim:Become Ethereal",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Become_Ethereal",
+          "article_sha256": "5b88ed892939477e31db4f151a2289cb02065946077cc7011b3c0e1327207160",
+          "start": 408,
+          "end": 514,
+          "quote": "Feim Zii  | Ethereal Form for 13 seconds  | 30  | 0005f6ec  \nFeim Zii Gron  | Ethereal Form for 18 seconds",
+          "chunk_ids": [
+            "8753579e-2538-5902-9116-1901c6ca7c24"
+          ],
+          "chunk_quality_flags": [
+            "infobox_or_unresolved_table_layout"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-magic-004",
+      "family_id": "mehrunes-razor",
+      "user_input": "В «Осколках былой славы» можно пощадить Сила и всё равно получить Бритву Мерунеса?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "conditional",
+      "tags": [
+        "quest",
+        "artifact",
+        "branching"
+      ],
+      "reference": "Бритву Мерунеса выдают за исполнение требования Мерунеса Дагона, когда Сил Весул убит.",
+      "required_facts": [
+        {
+          "claim": "Получение Бритвы Мерунеса требует гибели Сила Весула.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "It is received after the quest Pieces of the Past if the demands of Mehrunes Dagon are met and Silus Vesuius is killed."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "27391b64-f16f-5895-9ca3-d25e48c1fd7e",
+          "title": "Skyrim:Mehrunes' Razor",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Mehrunes'_Razor",
+          "article_sha256": "e975de84f356d14975a5a6608b1c065c98f5b94740fe19d891c257317019cd98",
+          "start": 931,
+          "end": 1050,
+          "quote": "It is received after the quest Pieces of the Past if the demands of Mehrunes Dagon are met and Silus Vesuius is killed.",
+          "chunk_ids": [
+            "6e32842c-df12-50dd-b74e-edcbca5dd063"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-magic-005",
+      "family_id": "wabbajack",
+      "user_input": "Как называется квест, в котором Шеогорат выдаёт Ваббаджек?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "artifact",
+        "quest",
+        "npc"
+      ],
+      "reference": "Шеогорат даёт «Ваббаджек» в квесте «Безумный ум».",
+      "required_facts": [
+        {
+          "claim": "Шеогорат выдаёт «Ваббаджек» в квесте «Безумный ум».",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Wabbajack is a Daedric artifact given to you by Sheogorath in The Mind of Madness quest."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "74df4d87-0a60-5dab-85dc-4cc0733583f2",
+          "title": "Skyrim:Wabbajack",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Wabbajack",
+          "article_sha256": "fb28472a7debe910baa65c2b8723fc4c4cc0df7d84a5b5a9f4c0659157b51515",
+          "start": 453,
+          "end": 541,
+          "quote": "Wabbajack is a Daedric artifact given to you by Sheogorath in The Mind of Madness quest.",
+          "chunk_ids": [
+            "25c7a695-2f11-5ce2-ad0c-324b4946d971"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-magic-006",
+      "family_id": "conjuration-binding",
+      "user_input": "Что даёт перк Mystic Binding и что надо открыть перед ним?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-general",
+      "tags": [
+        "perk",
+        "table",
+        "magic",
+        "numeric"
+      ],
+      "reference": "«Мистический призыв» усиливает урон призванного оружия. Нужны 20-й уровень Колдовства и перк «Новичок школы колдовства».",
+      "required_facts": [
+        {
+          "claim": "«Мистический призыв» увеличивает урон призванного оружия.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Требуются 20-й уровень Колдовства и перк «Новичок школы колдовства».",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "_Mystic Binding_ |  | Bound weapons do more damage.  | 000640b3 | 20 Conjuration  | Novice Conjuration"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "a446f1a1-35f7-58ee-9502-504ec92f3f37",
+          "title": "Skyrim:Conjuration",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Conjuration",
+          "article_sha256": "567e88e2a285eb317fe30f6bc5c6bf17f5acdcd0ad1ae6c83881ca9060392b21",
+          "start": 3421,
+          "end": 3523,
+          "quote": "_Mystic Binding_ |  | Bound weapons do more damage.  | 000640b3 | 20 Conjuration  | Novice Conjuration",
+          "chunk_ids": [
+            "10baf9d4-2282-538c-b0bf-b8bbd4a17184"
+          ],
+          "chunk_quality_flags": [
+            "column_spans_or_irregular_row_width_in_source"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-magic-007",
+      "family_id": "destruction-cloaks",
+      "user_input": "Сравни базовый эффект Frost Cloak и Flame Cloak по длительности и урону в ближнем бою.",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "multi-hop-comparative",
+      "tags": [
+        "magic",
+        "comparison",
+        "numeric"
+      ],
+      "reference": "Оба длятся 60 секунд и наносят 8 урона в секунду врагам в ближнем бою. «Огненный плащ» наносит огненный урон и поджигает. «Морозный плащ» наносит урон холодом здоровью и запасу сил.",
+      "required_facts": [
+        {
+          "claim": "Длительность обоих плащей составляет 60 секунд, исходный урон 8/с в ближнем бою.",
+          "evidence_ids": [
+            "e1",
+            "e3"
+          ]
+        },
+        {
+          "claim": "«Огненный плащ» поджигает и наносит урон огнём.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "claim": "«Морозный плащ» наносит урон холодом здоровью и запасу сил.",
+          "evidence_ids": [
+            "e3"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "For 60 seconds, opponents in melee range take 8 points fire damage per second. Targets on fire take extra damage.",
+        "causing fire damage to any enemies within melee range and setting them on fire",
+        "For 60 seconds, opponents in melee range take 8 points frost damage and Stamina damage per second"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "4f20ce13-fab3-581a-94e5-13e9cf4b1e83",
+          "title": "Skyrim:Flame Cloak",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Flame_Cloak",
+          "article_sha256": "bb68346cf189fb45b188452bbb4edb0d00c1dcdcab741a2f327ff81d8662dc29",
+          "start": 689,
+          "end": 802,
+          "quote": "For 60 seconds, opponents in melee range take 8 points fire damage per second. Targets on fire take extra damage.",
+          "chunk_ids": [
+            "406d0a9d-f85b-5ecc-93d7-cd8e2ebac674"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e2",
+          "article_id": "4f20ce13-fab3-581a-94e5-13e9cf4b1e83",
+          "title": "Skyrim:Flame Cloak",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Flame_Cloak",
+          "article_sha256": "bb68346cf189fb45b188452bbb4edb0d00c1dcdcab741a2f327ff81d8662dc29",
+          "start": 894,
+          "end": 972,
+          "quote": "causing fire damage to any enemies within melee range and setting them on fire",
+          "chunk_ids": [
+            "406d0a9d-f85b-5ecc-93d7-cd8e2ebac674"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e3",
+          "article_id": "59a56ac2-8634-54c1-88e5-b0f000385e55",
+          "title": "Skyrim:Frost Cloak",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Frost_Cloak",
+          "article_sha256": "c91f0940521c99e79fa765534561f23ba3e3d675befcc0fd8f9eebf56ffc2c9f",
+          "start": 590,
+          "end": 687,
+          "quote": "For 60 seconds, opponents in melee range take 8 points frost damage and Stamina damage per second",
+          "chunk_ids": [
+            "8d01b814-6087-5382-9b0f-9f89b19f59fd"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-magic-008",
+      "family_id": "equilibrium",
+      "user_input": "На легендарной сложности сколько магии в секунду даёт Equilibrium и меняется ли расход здоровья?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "conditional",
+      "tags": [
+        "magic",
+        "difficulty",
+        "numeric"
+      ],
+      "reference": "На легендарной сложности вы по-прежнему получаете 25 магии в секунду. Расход здоровья выше 25 за секунду.",
+      "required_facts": [
+        {
+          "claim": "Восстановление магии фиксировано на 25 в секунду.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "На легендарной сложности расход здоровья выше 25 в секунду.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Affected by difficulty, which means you will drain more than 25 health if you play on expert, master or legendary and less if you play on apprentice or novice, but always will get 25 magicka per second."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "0949b7be-2e17-5b3a-97ba-6f4a03acb725",
+          "title": "Skyrim:Equilibrium",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Equilibrium",
+          "article_sha256": "54d003acba6ab69a0d6374223388ce62d1e1001bebb06e0add934844e5f834aa",
+          "start": 1395,
+          "end": 1597,
+          "quote": "Affected by difficulty, which means you will drain more than 25 health if you play on expert, master or legendary and less if you play on apprentice or novice, but always will get 25 magicka per second.",
+          "chunk_ids": [
+            "25bf5988-c1d6-5e5e-af31-a496ade959f7"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-magic-009",
+      "family_id": "slow-time",
+      "user_input": "До какой доли обычной скорости замедляется время с полным криком «Замедление времени», и как долго?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "shout",
+        "table",
+        "numeric"
+      ],
+      "reference": "Три слова крика «Замедление времени» замедляют время до 10% обычной скорости на 16 секунд.",
+      "required_facts": [
+        {
+          "claim": "Скорость становится 10% от обычной.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Длительность 16 секунд.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Tiid Klo Ul  | Slows time to 10% of normal speed for 16 seconds."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "72358397-bda7-5eec-80f4-ac53c674941e",
+          "title": "Skyrim:Slow Time",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Slow_Time",
+          "article_sha256": "50d7b10cdb75f5857c4760f65c238c3647d41c4c0d2d283d69779666f6a1aeba",
+          "start": 481,
+          "end": 545,
+          "quote": "Tiid Klo Ul  | Slows time to 10% of normal speed for 16 seconds.",
+          "chunk_ids": [
+            "ff5b0d54-476f-58fb-a46e-9bf39f2f5b0e"
+          ],
+          "chunk_quality_flags": [
+            "infobox_or_unresolved_table_layout"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-magic-010",
+      "family_id": "throw-voice",
+      "user_input": "Где противники услышат «Бросок голоса»? Он отвлечёт врага, который уже меня заметил?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-general",
+      "tags": [
+        "shout",
+        "stealth"
+      ],
+      "reference": "Звук слышен с точки на поверхности, на которую вы целитесь. «Голосовой бросок» обманывает только тех, кто вас ещё не заметил.",
+      "required_facts": [
+        {
+          "claim": "Источник звука — выбранная точка на поверхности.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Обман действует лишь на врагов, которые ещё не заметили игрока.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Throw Voice** is a dragon shout that causes the shout to be heard from the point on a surface the player is targeting. Enemies will often go investigate the sound, allowing it to be used as a distraction. The shout has a limited range, and only fools those who have not spotted you."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "bd7aae3d-3641-5e94-a1b2-88d52bde0c15",
+          "title": "Skyrim:Throw Voice",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Throw_Voice",
+          "article_sha256": "e7d77ae6a56ca032ce55275c99b772abfa3559ce3f3a2198ae6455129355fe2f",
+          "start": 573,
+          "end": 857,
+          "quote": "**Throw Voice** is a dragon shout that causes the shout to be heard from the point on a surface the player is targeting. Enemies will often go investigate the sound, allowing it to be used as a distraction. The shout has a limited range, and only fools those who have not spotted you.",
+          "chunk_ids": [
+            "57f3f8da-8028-5710-908d-80f29e6f57c1"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-magic-011",
+      "family_id": "alteration-light",
+      "user_input": "Мне нужно осветить конкретную стену. Что выбрать, Candlelight или Magelight, и отличаются ли они по времени?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "multi-hop-comparative",
+      "tags": [
+        "magic",
+        "alteration",
+        "comparison",
+        "numeric"
+      ],
+      "reference": "Выберите «Магический свет». Шар прилипает туда, куда попал. «Свет свечи» летает вокруг персонажа. Оба светят 60 секунд.",
+      "required_facts": [
+        {
+          "claim": "Шар «Магический свет» прилипает в месте попадания и светит 60 секунд.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Шар «Свет свечи» держится возле заклинателя 60 секунд.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Magelight** is an apprentice level Alteration spell that creates a projectile of light that sticks where it lands and glows for 60 seconds.",
+        "**Candlelight** is a novice level Alteration spell that creates a floating ball of light that hovers around the caster for 60 seconds."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "54b8409e-5cab-57a9-a3b6-d3f967ad58c7",
+          "title": "Skyrim:Magelight",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Magelight",
+          "article_sha256": "f8cfa3306796ddef7efc0235b56a4b7917b0c4e257167c72c193eee9e1fbcd56",
+          "start": 622,
+          "end": 763,
+          "quote": "**Magelight** is an apprentice level Alteration spell that creates a projectile of light that sticks where it lands and glows for 60 seconds.",
+          "chunk_ids": [
+            "7cb9670c-1049-5070-bc57-304cb06f2614"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e2",
+          "article_id": "2fb88cbe-89a8-517a-9c66-758a99c3777f",
+          "title": "Skyrim:Candlelight",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Candlelight",
+          "article_sha256": "2f247ed05692e42ccda438ffefca01aa99c9c6c7b26b94341907606820523753",
+          "start": 532,
+          "end": 666,
+          "quote": "**Candlelight** is a novice level Alteration spell that creates a floating ball of light that hovers around the caster for 60 seconds.",
+          "chunk_ids": [
+            "012b7714-007b-5880-b861-68a02497d706"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-magic-012",
+      "family_id": "detect-dead",
+      "user_input": "Можно ли с Detect Dead видеть за стеной и трупы, и живую нежить?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "magic",
+        "alteration",
+        "targets"
+      ],
+      "reference": "Да, «Обнаружение смерти» показывает сквозь препятствия и нежить, и мёртвые тела.",
+      "required_facts": [
+        {
+          "claim": "Оба типа целей видны сквозь препятствия.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Detect Dead** is an expert level Alteration spell that allows you to see nearby undead creatures and dead bodies through any obstacle."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "44e140c1-1443-549e-8d9a-f4a2d491f38e",
+          "title": "Skyrim:Detect Dead",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Detect_Dead",
+          "article_sha256": "6e45d58890a2f4b0d885e733202c35058e09bf1f9e2ffbee6246416fcc28c436",
+          "start": 628,
+          "end": 764,
+          "quote": "**Detect Dead** is an expert level Alteration spell that allows you to see nearby undead creatures and dead bodies through any obstacle.",
+          "chunk_ids": [
+            "67a838a5-74ea-5641-96dc-45070bd264cc"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-npc-001",
+      "family_id": "companions-trainers",
+      "user_input": "Фаркас и Вилкас оба из Соратников. Кто из них обучает тяжёлой броне, а кто двуручному оружию?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "multi-hop-comparative",
+      "tags": [
+        "npc",
+        "trainer",
+        "comparison"
+      ],
+      "reference": "Фаркас — мастер-учитель навыка «Тяжелая броня», Вилкас — навыка «Двуручное оружие».",
+      "required_facts": [
+        {
+          "claim": "Фаркас — мастер по тяжёлой броне.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Вилкас — мастер по двуручному оружию.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Class Details  | TrainerHeavyArmorMaster",
+        "Vilkas is a master trainer in the Two-handed skill."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "38ac63a5-aa38-5040-a9fb-0f48d332f06d",
+          "title": "Skyrim:Farkas",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Farkas",
+          "article_sha256": "08bcd93989f90ba3bbd9942eb7b2e366e0b8e69cec925685eef2b666bf6c7c76",
+          "start": 427,
+          "end": 467,
+          "quote": "Class Details  | TrainerHeavyArmorMaster",
+          "chunk_ids": [
+            "d69e81e7-336e-528d-b3ff-957c7eb85db5"
+          ],
+          "chunk_quality_flags": [
+            "column_spans_or_irregular_row_width_in_source"
+          ]
+        },
+        {
+          "id": "e2",
+          "article_id": "788a68ad-4ac9-575d-ad83-5483796c6a8c",
+          "title": "Skyrim:Vilkas",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Vilkas",
+          "article_sha256": "b2b854e83368906eb8a3d568cdc573a3c3f2cac2e2abd4aabf6506b11edab71f",
+          "start": 1109,
+          "end": 1160,
+          "quote": "Vilkas is a master trainer in the Two-handed skill.",
+          "chunk_ids": [
+            "820f9355-0681-5eed-8af5-4a82147485b7"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-npc-002",
+      "family_id": "hireling-prices",
+      "user_input": "Кого можно нанять в «Пьяном охотнике» и «Пьяном нетче» за 500 золотых? У обоих одинаковый тариф?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "multi-hop-comparative",
+      "tags": [
+        "npc",
+        "hireling",
+        "numeric",
+        "dlc"
+      ],
+      "reference": "В заведении «Пьяный охотник» за 500 золотых нанимается Дженасса, а в «Пьяный нетч» за ту же сумму — Телдрин Серо.",
+      "required_facts": [
+        {
+          "claim": "Дженасса находится в «Пьяном охотнике» и берёт 500 золотых.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Телдрин Серо находится в «Пьяном нетче» и берёт 500 золотых.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Jenassa** is a Dark Elf ranger who can be found at a table at the Drunken Huntsman shop in Whiterun. Should you choose to pay her fee, Jenassa is available as a follower for 500 gold.",
+        "**Teldryn Sero** , a Dark Elf Spellsword, is a mercenary found in the Retching Netch. He can be hired as a follower for 500 gold."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "021e052d-abcb-5529-99e1-6737dbfc0e28",
+          "title": "Skyrim:Jenassa",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Jenassa",
+          "article_sha256": "20877ce5d530dfdc516b217e798946d85435d939f0362f286d090688665270d8",
+          "start": 686,
+          "end": 871,
+          "quote": "**Jenassa** is a Dark Elf ranger who can be found at a table at the Drunken Huntsman shop in Whiterun. Should you choose to pay her fee, Jenassa is available as a follower for 500 gold.",
+          "chunk_ids": [
+            "cddc70c0-5344-5756-890f-d41ae8cebc63"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e2",
+          "article_id": "67c70e0b-c362-5c9f-8ce6-a2d60ee9e864",
+          "title": "Skyrim:Teldryn Sero",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Teldryn_Sero",
+          "article_sha256": "41e5a58329756fb20df821dab33830db54e182a1b5e1f4b6e962fa1626c605b0",
+          "start": 920,
+          "end": 1049,
+          "quote": "**Teldryn Sero** , a Dark Elf Spellsword, is a mercenary found in the Retching Netch. He can be hired as a follower for 500 gold.",
+          "chunk_ids": [
+            "c18e3047-c1db-5d6b-b3f4-0280ab33c156"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-npc-003",
+      "family_id": "hireling-prices",
+      "user_input": "А где его найти и сколько он берёт?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Белранд вообще наёмник?"
+        },
+        {
+          "role": "assistant",
+          "content": "Да, Belrand — наёмник."
+        }
+      ],
+      "expected_behavior": "answer",
+      "question_type": "dialogue",
+      "tags": [
+        "npc",
+        "hireling",
+        "pronoun-resolution",
+        "numeric"
+      ],
+      "reference": "Белранд находится в таверне «Смеющаяся крыса» в Солитьюде. Наём стоит 500 золотых.",
+      "required_facts": [
+        {
+          "claim": "Белранд находится в таверне «Смеющаяся крыса» в Солитьюде.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Плата — 500 золотых.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Belrand** is a Nord spellsword and blade-for-hire who can be found in the Winking Skeever in Solitude. He charges a fee of 500 gold."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "6c3e48cb-5991-59c5-8ec5-57e5b2c2af94",
+          "title": "Skyrim:Belrand",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Belrand",
+          "article_sha256": "ee4c717a3575b6ba74f01b962dfcf1504f1dc73f158d611d411f8b938c9e1d23",
+          "start": 886,
+          "end": 1020,
+          "quote": "**Belrand** is a Nord spellsword and blade-for-hire who can be found in the Winking Skeever in Solitude. He charges a fee of 500 gold.",
+          "chunk_ids": [
+            "74b5bbca-a642-5c6c-be29-205e7f0c3d89"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-npc-004",
+      "family_id": "winterhold-trainers",
+      "user_input": "У кого в Коллегии учиться Изменению до уровня мастера, а у кого Разрушению?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "multi-hop-comparative",
+      "tags": [
+        "npc",
+        "trainer",
+        "magic"
+      ],
+      "reference": "Мастер-учитель Изменения — Толфдир, мастер-учитель Разрушения — Фаральда.",
+      "required_facts": [
+        {
+          "claim": "Толфдир — мастер по Изменению.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Фаральда — мастер по Разрушению.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Class Details  | TrainerAlterationMaster",
+        "Class Details  | TrainerDestructionMaster"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "54d535e6-8fb5-5212-84fd-958232f2b781",
+          "title": "Skyrim:Tolfdir",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Tolfdir",
+          "article_sha256": "dee493a646cd239f98e59f2bdc8e86950519f99fc98c940df2504609e5f83b6a",
+          "start": 704,
+          "end": 744,
+          "quote": "Class Details  | TrainerAlterationMaster",
+          "chunk_ids": [
+            "1287b528-e36b-5b6e-843d-f5006a3c826d"
+          ],
+          "chunk_quality_flags": [
+            "column_spans_or_irregular_row_width_in_source"
+          ]
+        },
+        {
+          "id": "e2",
+          "article_id": "2fb35a27-9a2d-528f-99a1-6e9c482b45ce",
+          "title": "Skyrim:Faralda",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Faralda",
+          "article_sha256": "fe9b79429ed33b9c80e471c4e748ce23f4e1086f16811b96d4695bc535ee7886",
+          "start": 794,
+          "end": 835,
+          "quote": "Class Details  | TrainerDestructionMaster",
+          "chunk_ids": [
+            "db87d35e-9a29-51f1-af57-7a7948880585"
+          ],
+          "chunk_quality_flags": [
+            "column_spans_or_irregular_row_width_in_source"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-npc-005",
+      "family_id": "jzargo-scrolls",
+      "user_input": "Сколько свитков выдаёт Дж'зарго на испытание и на скольких противниках их нужно проверить?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "quest",
+        "scrolls",
+        "npc",
+        "numeric"
+      ],
+      "reference": "Дж'зарго выдаёт 10 экземпляров предмета «Свиток: Огненный плащ Дж'зарго». Испытать их нужно минимум на трёх существах-нежити.",
+      "required_facts": [
+        {
+          "claim": "Он выдаёт 10 экземпляров предмета «Свиток: Огненный плащ Дж'зарго».",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Их нужно испытать на трёх или более существах-нежити.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "He will hand you ten of his Flame Cloak scrolls, which you need to test on at least three undead creatures."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "cc393023-7a16-56c3-8b9c-90c08dec15f7",
+          "title": "Skyrim:J'zargo",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:J'zargo",
+          "article_sha256": "f532da9ee16b88cb7e173aea5b13ec9c27ce5d8cb7798e18d711f8a5756e84f8",
+          "start": 13364,
+          "end": 13471,
+          "quote": "He will hand you ten of his Flame Cloak scrolls, which you need to test on at least three undead creatures.",
+          "chunk_ids": [
+            "803f85ea-54ea-5445-823d-17b27cf4150d"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-npc-006",
+      "family_id": "creep-scaly-pair",
+      "user_input": "Какие эффекты получатся, если смешать Creep Cluster и Scaly Pholiota вдвоём?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-comparative",
+      "tags": [
+        "alchemy",
+        "table",
+        "comparison"
+      ],
+      "reference": "Они сочетаются по эффектам «Повышение переносимого веса» и «Уязвимость к магии».",
+      "required_facts": [
+        {
+          "claim": "Общий эффект — «Повышение переносимого веса».",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Другой общий эффект — «Уязвимость к магии».",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Fortify Carry Weight** | **Weakness to Magic** | Creep Cluster"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "260ee741-de74-5f7e-9b2a-b2270becfec6",
+          "title": "Skyrim:Scaly Pholiota",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Scaly_Pholiota",
+          "article_sha256": "848cf1ad0cf7305bed5108477c72926a132362da559cf12de3432ebae652cd77",
+          "start": 678,
+          "end": 742,
+          "quote": "**Fortify Carry Weight** | **Weakness to Magic** | Creep Cluster",
+          "chunk_ids": [
+            "1496b180-c5f6-52fc-96ca-7cbacc07b927"
+          ],
+          "chunk_quality_flags": [
+            "column_spans_or_irregular_row_width_in_source"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-npc-007",
+      "family_id": "mora-tapinella",
+      "user_input": "Какие четыре эффекта у гриба Mora Tapinella?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-general",
+      "tags": [
+        "alchemy",
+        "table"
+      ],
+      "reference": "«Восстановление магии», «Затяжной урон здоровью», «Регенерация запаса сил» и «Повышение навыка: иллюзия».",
+      "required_facts": [
+        {
+          "claim": "В списке есть «Восстановление магии» и «Затяжной урон здоровью».",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "В списке есть «Регенерация запаса сил» и «Повышение навыка: иллюзия».",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "1st  |  Restore Magicka  \n2nd  |  Lingering Damage Health  \n3rd  |  Regenerate Stamina  \n4th  |  Fortify Illusion"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "974bd3d6-550b-5a1e-8b01-634d4dcbe689",
+          "title": "Skyrim:Mora Tapinella",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Mora_Tapinella",
+          "article_sha256": "ca64000514a791232dc92fd386412da24093bf5ec9bb86e5f38c439412013943",
+          "start": 96,
+          "end": 209,
+          "quote": "1st  |  Restore Magicka  \n2nd  |  Lingering Damage Health  \n3rd  |  Regenerate Stamina  \n4th  |  Fortify Illusion",
+          "chunk_ids": [
+            "099c6cfa-593c-5ca7-9ce7-8465b79aab24"
+          ],
+          "chunk_quality_flags": [
+            "infobox_or_unresolved_table_layout"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-npc-008",
+      "family_id": "snowberries",
+      "user_input": "От каких трёх стихий можно сделать защиту из снежных ягод?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-general",
+      "tags": [
+        "alchemy",
+        "elemental-resistance"
+      ],
+      "reference": "Снежные ягоды дают эффекты «Сопротивление огню», «Сопротивление холоду» и «Сопротивление электричеству».",
+      "required_facts": [
+        {
+          "claim": "Три эффекта — «Сопротивление огню», «Сопротивление холоду» и «Сопротивление электричеству».",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "Snowberries are the only ingredient which has all three resist elemental effects: fire, frost and shock."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "ea15883b-8038-5452-9092-53e0d960e659",
+          "title": "Skyrim:Snowberries",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Snowberries",
+          "article_sha256": "7d20449d56e7a33e5386a25882d0d73f2f43430bafc1f0c7e0fb627fea7bc730",
+          "start": 434,
+          "end": 538,
+          "quote": "Snowberries are the only ingredient which has all three resist elemental effects: fire, frost and shock.",
+          "chunk_ids": [
+            "08f7e5ff-a2f5-5b86-9042-d44a7d91cb1c"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-npc-009",
+      "family_id": "invisibility-pair",
+      "user_input": "Пыль вампира с крылом лунного мотылька дадут только невидимость или есть второй общий эффект?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-comparative",
+      "tags": [
+        "alchemy",
+        "invisibility",
+        "table"
+      ],
+      "reference": "«Прах вампира» и «Крыло лунного мотылька» дают «Невидимость» и «Регенерация здоровья».",
+      "required_facts": [
+        {
+          "claim": "Общие эффекты — «Невидимость» и «Регенерация здоровья».",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Invisibility** | **Regenerate Health** | Luna Moth Wing"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "7a6051ee-f0aa-51db-b606-d63420105554",
+          "title": "Skyrim:Vampire Dust",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Vampire_Dust",
+          "article_sha256": "57c441b19a9f4a3698c1689f8eb934a99da56128c1204b7776370d190139f1c0",
+          "start": 651,
+          "end": 708,
+          "quote": "**Invisibility** | **Regenerate Health** | Luna Moth Wing",
+          "chunk_ids": [
+            "5d98f97e-22a0-5ff5-a682-cb4cf3c0d86d"
+          ],
+          "chunk_quality_flags": [
+            "column_spans_or_irregular_row_width_in_source"
+          ]
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-npc-010",
+      "family_id": "blackreach-nirnroot",
+      "user_input": "Где собирать именно багровый корень Нирна?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-specific",
+      "tags": [
+        "alchemy",
+        "ingredient",
+        "location"
+      ],
+      "reference": "Алый корень Нирна растёт исключительно в Чёрном Пределе.",
+      "required_facts": [
+        {
+          "claim": "Место сбора алого корня Нирна — Черный Предел.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "**Crimson Nirnroot** is a special variant of nirnroot that can be found exclusively in Blackreach."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "1c2191e2-2726-5d5c-9959-4860f43ba5e1",
+          "title": "Skyrim:Crimson Nirnroot",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Crimson_Nirnroot",
+          "article_sha256": "42e42c0d35f57d6eee50fae0867054735e651a1a93351bd73764c8ca68296e29",
+          "start": 357,
+          "end": 455,
+          "quote": "**Crimson Nirnroot** is a special variant of nirnroot that can be found exclusively in Blackreach.",
+          "chunk_ids": [
+            "fa09578c-102b-59ee-89ce-ee1228e3fde9"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-npc-011",
+      "family_id": "blackreach-nirnroot",
+      "user_input": "Кому его отнести, и сколько штук нужно собрать?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Что за красное растение я нашёл в Чёрном Пределе?"
+        },
+        {
+          "role": "assistant",
+          "content": "Это Crimson Nirnroot."
+        }
+      ],
+      "expected_behavior": "answer",
+      "question_type": "dialogue",
+      "tags": [
+        "quest",
+        "ingredient",
+        "pronoun-resolution",
+        "numeric"
+      ],
+      "reference": "Для квеста «Возвращение к корням» нужно доставить 30 алых корней Нирна к Аврузе Сарети.",
+      "required_facts": [
+        {
+          "claim": "Образцы нужно отнести Аврузе Сарети.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Нужно 30 алых корней Нирна.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "deliver them to Avrusa Sarethi, Sinderion's former colleague.",
+        "Give Avrusa the thirty Crimson Nirnroot samples to complete the quest"
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "5bb0347d-e8f9-5e3f-a167-55ae473de452",
+          "title": "Skyrim:A Return To Your Roots",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:A_Return_To_Your_Roots",
+          "article_sha256": "5d1bf6063fb5b8883892e0c05ece5478b06b80709cd97453b9719c23592a526f",
+          "start": 2804,
+          "end": 2865,
+          "quote": "deliver them to Avrusa Sarethi, Sinderion's former colleague.",
+          "chunk_ids": [
+            "6d4d7c5c-5d7d-513a-921a-37c689d3ecd9"
+          ],
+          "chunk_quality_flags": []
+        },
+        {
+          "id": "e2",
+          "article_id": "5bb0347d-e8f9-5e3f-a167-55ae473de452",
+          "title": "Skyrim:A Return To Your Roots",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:A_Return_To_Your_Roots",
+          "article_sha256": "5d1bf6063fb5b8883892e0c05ece5478b06b80709cd97453b9719c23592a526f",
+          "start": 2940,
+          "end": 3009,
+          "quote": "Give Avrusa the thirty Crimson Nirnroot samples to complete the quest",
+          "chunk_ids": [
+            "6d4d7c5c-5d7d-513a-921a-37c689d3ecd9"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    },
+    {
+      "id": "skyrim-test-npc-012",
+      "family_id": "blackreach-nirnroot",
+      "user_input": "Через какие три двемерские руины можно попасть в Чёрный Предел и чем открыть проход?",
+      "history": [],
+      "expected_behavior": "answer",
+      "question_type": "single-hop-abstract-general",
+      "tags": [
+        "location",
+        "dwemer",
+        "requirement"
+      ],
+      "reference": "Через Альфтанд, Мзинчалефт или Ральдбтхар. Нужна настроечная сфера, которая открывает лестницу к проходу.",
+      "required_facts": [
+        {
+          "claim": "Три маршрута — Альфтанд, Мзинчалефт и Ральдбтхар.",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "claim": "Для доступа из руин нужна настроечная сфера.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "forbidden_claims": [],
+      "reference_contexts": [
+        "The cavern itself is reached by traversing any of three Dwemer ruins: Alftand (southwest of Winterhold), Mzinchaleft (southwest of Dawnstar), or Raldbthar (west-southwest of Windhelm). In order to access the entrances to Blackreach from these ruins, the Attunement Sphere is needed to reveal the stairs leading to each entrance."
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "article_id": "d0a080b4-1776-52f7-9e3e-61361bfe0454",
+          "title": "Skyrim:Blackreach",
+          "source_url": "https://en.uesp.net/wiki/Skyrim:Blackreach",
+          "article_sha256": "f5cca54515e94afaa0cb73a38eaa38031c703f2dfa9c90ec3cc17368c286250e",
+          "start": 1125,
+          "end": 1453,
+          "quote": "The cavern itself is reached by traversing any of three Dwemer ruins: Alftand (southwest of Winterhold), Mzinchaleft (southwest of Dawnstar), or Raldbthar (west-southwest of Windhelm). In order to access the entrances to Blackreach from these ruins, the Attunement Sphere is needed to reveal the stairs leading to each entrance.",
+          "chunk_ids": [
+            "fafe5053-e3b4-5e17-b017-8eee8d5509b9"
+          ],
+          "chunk_quality_flags": []
+        }
+      ],
+      "action_criteria": [],
+      "origin": {
+        "kind": "synthetic_context_first",
+        "snapshot": "UESP 2025-04"
+      },
+      "review_notes": "Смысловая сверка с локальной статьёй и контекстом цитаты.",
+      "review": {
+        "status": "assistant_reviewed",
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "independent_human_review": false
+      }
+    }
+  ],
+  "reference_localization": {
+    "date": "2026-12-07",
+    "catalog_schema": "skyrim-se-display-names-v1",
+    "catalog_sha256": "295ebf90ead10a65708bf6b0962264bb9b29fe66df08716d4df8615a0ef6b899"
+  }
+}
