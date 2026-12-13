@@ -1,134 +1,65 @@
-# 🏛️ RAG-ассистент по The Elder Scrolls
+<h1 align="center">TES Assistant — RAG-ассистент для Skyrim и Oblivion</h1>
 
-Чат-система вопрос-ответ по The Elder Scrolls на статьях **UESP.net** (Unofficial Elder Scrolls Pages). Классический RAG-пайплайн: ретрив кандидатов → реранк кросс-энкодером → генерация ответа локальной LLM, с показом источников и их скоров прямо в интерфейсе.
+Чат-бот ищет ответы на русскоязычные вопросы в англоязычных статьях и таблицах [UESP](https://en.uesp.net/). Он учитывает историю диалога и сопровождает ответ ссылками на источники.
 
----
+## Как устроен пайплайн
 
-## 📋 Содержание
+1. **Данные**.  Экспорт статей UESP.net в JSONL. Каждый раздел статьи становится отдельным документом с метаданными.
+2. **Чанкинг**. `RecursiveCharacterTextSplitter` с сохранением заголовков и таблиц. `chunk_size=768`, `overlap=64`. 
+3. [Обработка запроса](src/tes_rag/query.py). История диалога, расширение запроса по словарю RU/EN, Query Rewriting, Multi-Query Retrieval. 
+4. **Эмбеддинги**. `BAAI/bge-m3` (многоязычная модель для работы с вопросами на русском и тестом на английском).
+5. **Поиск (retrieve)**. Гибридный поиск: косинусное сходство + BM25 с объединением по Reciprocal Rank Fusion (RRF).
+6. **Реранкинг**. Кросс-энкодер `BAAI/bge-reranker-v2-m3` ранжирует кандидатов, в промпт уходят top-N.
+7. **Генерация**. API или `Qwen3-14B` через **Ollama**.
+8. [Проверка ответа](src/tes_rag/grounding.py). Проверка ссылок, имён и языка. Повторная генерация при ошибках, отказ при нехватке данных.
+9. **Интерфейс**. Gradio и Windows-клиент PySide6 с просмотром источников и трассировкой ответа.
 
-- [Как устроен пайплайн](#-как-устроен-пайплайн)
-- [Оценка качества (RAGAS)](#-оценка-качества-ragas)
-- [Структура проекта](#-структура-проекта)
-- [Известные ограничения / TODO](#️-известные-ограничения--todo)
-- [Запуск](#-запуск)
-- [Стек технологий](#-стек-технологий)
+## Оценка качества
 
----
+**Данные.** Использовался [эталонный набор](data/evaluation/skyrim/). Часть вопросов сгенерирована через RAGAS (с помощью графа знаний и эволюции вопросов), часть из логов.
 
-## 🧩 Как устроен пайплайн
+На валидации сравнили варианты обработки запроса, глубину поиска, режимы с BM25 и без него, а также размер контекста. Поиск оценивали по эталонным фрагментам. DeepSeek V4.1 Flash генерировал ответы и отдельным вызовом оценивал их как **LLM-as-a-Judge**. [Рубрика](scripts/grid_search.py) учитывала полноту фактов, обоснованность утверждений и корректность ссылок.
 
-1. **Данные** — экспорт статей UESP.net в JSONL: `{"metadata": {...}, "clean_text": {"Раздел": "текст", ...}}`. Каждый раздел статьи становится отдельным документом с метаданными (заголовок статьи, раздел).
-2. **Чанкинг** — `RecursiveCharacterTextSplitter`, финальные параметры **`chunk_size=1024`, `chunk_overlap=124`**.
-3. **Эмбеддинги** — `BAAI/bge-m3` (многоязычная модель для работы с русскими вопросами и англоязычным текстом).
-4. **Векторное хранилище** — Qdrant Cloud.
-5. **Ретрив** — top-K similarity search по эмбеддингам.
-6. **Реранк** — кросс-энкодер `BAAI/bge-reranker-v2-m3` пересортировывает кандидатов, в промпт уходят top-N лучших.
-7. **Генерация** — через **Ollama** моделью `qwen2.5:14b`
-8. **Интерфейс** — Gradio-чат с гиперпараметрами и блоком источников под каждым ответом.
+### Эксперименты на валидации
 
----
+- При увеличении пула с 20 до 60 кандидатов медианное время поиска выросло с 0,47 до 1,53 с, а Recall@5 после реранкинга снизился с 57,4% до 55,9%.
+- Английская ветка и Multi-Query дали одинаковый прирост Recall@5 с 57,4% до 61,8%. Лучшую точность ответов среди финалистов показал векторный поиск со словарём RU/EN без BM25.
 
-## 📊 Оценка качества (RAGAS)
+### Результаты на тестовой выборке
 
-Качество ретрива мерили метриками из **RAGAS**: `context_precision` и `context_recall`, в качестве judge-LLM использовалась Qwen2.5:14b.
+Точный косинусный поиск по векторам BGE-M3 → 20 кандидатов → 5 фрагментов после реранкинга → DeepSeek V4.1 Flash.
 
-Использовались **два независимых golden-сета**: один сгенерирован через RAGAS (с помощью графа знаний и эволюции вопросов), второй через Claude, для более устойчивой оценки.
+| Recall@5 | Hit Rate@5 | Answer Accuracy | Faithfulness | Citation Precision | Refusal Rate |
+|---:|---:|---:|---:|---:|---:|
+| 66,7% | 72,2% | 88,9% | 98,6% | 96,6% | 25,0% |
 
-### Подбор гиперпараметров
+## Структура проекта
 
-Для начала был произведен обычный перебор гиперпараметров чанкинга по сетке: 
-baseline: chunk_size = 512, chunk_overlap = 64 - "context_precision": 0.39, "context_recall": 0.63;
-best_result: chunk_size = 1024, overlap_size=124.
-Дальше тестировали с реранкером и подбирали разные top-k и top-n:
+| Путь | Назначение |
+|---|---|
+| [src/tes_rag/](src/tes_rag/) | Индексация, поиск, генерация и оценка |
+| [src/tes_companion/](src/tes_companion/) | Десктопный клиент |
+| [configs/](configs/) | Настройки моделей, индексов и поиска |
+| [scripts/](scripts/) | Установка, загрузка векторов и запуск экспериментов |
+| [notebooks/02_evaluate.ipynb](notebooks/02_evaluate.ipynb) | Оценка и подбор параметров на Kaggle |
+| [app.py](app.py) | Запуск Gradio |
 
-| Golden-сет | retrieve_k | top_n | context_precision | context_recall |
-| ---------- | ---------- | ----- | ----------------- | -------------- |
-| RAGAS      | 10         | 3     | 0.567             | 0.758          |
-| RAGAS      | 10         | 5     | 0.506             | 0.717          |
-| RAGAS      | 10         | 7     | 0.544             | 0.733          |
-| RAGAS      | 20         | 3     | 0.608             | 0.700          |
-| RAGAS      | 20         | 5     | 0.612             | 0.733          |
-| RAGAS      | 20         | 7     | 0.592             | 0.778          |
-| Claude     | 10         | 3     | 0.542             | 0.842          |
-| Claude     | 10         | 5     | **0.625**             | **0.892**          |
-| Claude     | 10         | 7     | 0.540             | 0.800          |
-| Claude     | 20         | 3     | 0.542             | 0.842          |
-| Claude     | 20         | 5     | 0.542             | 0.792          |
-| Claude     | 20         | 7     | 0.592             | 0.842          |
+## Запуск
 
+Для локального запуска на Windows нужны Python 3.12, `uv`, запущенный Ollama и обе заполненные коллекции Qdrant. Корпуса, векторы и словарь RU/EN в репозиторий не входят.
 
----
+Создайте `.env` по [образцу](.env.example) и укажите `QDRANT_URL` и `QDRANT_API_KEY`. Выполните в PowerShell из корня проекта следующие команды.
 
-## 📁 Структура проекта
-
-| Файл                     | Роль                                                                                                                                                                                                                                                                                |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `rag_core.py`            | Ядро пайплайна: `RerankingRetriever` (Qdrant + bge-m3 + bge-reranker-v2-m3) и `RAGPipeline` (ретрив + генерация через Ollama). Импортируется в `app.py`.                                                                                                                            |
-| `app.py`                 | Gradio-приложение для тестирования веб-интерфейса.                                                                                         
-| `gradio.ipynb`           | Ноутбук для запуска `app.py` на Kaggle, чтобы увеличить скорость генерации за счет бесплатных GPU: поднимает Ollama на GPU, включает публичную ссылку и стартует приложение. |                                                                                                                               
-| `rag-pipeline-oblivion.ipynb` | Второй этап тюнинга (с реранкером) для параметров реранкера (`retrieve_k`, `top_n`).                            |
-
-
----
-
-## 🚀 Запуск
-
-**1. Зависимости**
-
-```bash
-pip install gradio langchain-core langchain-qdrant langchain-ollama langchain-text-splitters \
-            langchain-community sentence-transformers python-dotenv torch ragas datasets pandas
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\setup_local.ps1
+ollama pull qwen2.5:14b-instruct-q4_K_M
+.\.venv\Scripts\python.exe app.py
 ```
 
-**2. Ollama (локальная генерация)**
+Веб-чат доступен по адресу [http://127.0.0.1:7860](http://127.0.0.1:7860). Для Windows-клиента выполните `powershell -ExecutionPolicy Bypass -File .\scripts\setup_companion.ps1` и откройте `Start-Assistant.cmd`.
 
-```bash
-curl -fsSL https://ollama.com/install.sh | sh
-ollama serve
-ollama pull qwen2.5-coder:7b
-```
+## Стек
 
-**3. Данные и Qdrant**
+Python · PyTorch · Sentence Transformers · LangChain Text Splitters · Qdrant · BM25S · Ollama · Ragas · Gradio · PySide6 · Kaggle
 
-Подготовьте JSONL с данными в формате `{"metadata": {...}, "clean_text": {"Раздел": "текст"}}` и положите в `rag_data/Oblivion_Cleaned-2.jsonl`, затем один раз залейте его в Qdrant Cloud:
-
-```bash
-python data_to_db.py
-```
-
-**4. Конфигурация**
-
-Создайте `.env` в корне проекта:
-
-```env
-QDRANT_URL=...
-QDRANT_API_KEY=...
-COLLECTION_NAME=oblivion_lore
-EMBEDDING_MODEL_NAME=BAAI/bge-m3
-CROSS_ENCODER_MODEL_NAME=BAAI/bge-reranker-v2-m3
-OLLAMA_MODEL=qwen2.5-coder:7b
-OLLAMA_BASE_URL=http://localhost:11434
-RETRIEVE_K=10
-RERANK_TOP_N=5
-```
-
-**5. Запуск приложения**
-
-```bash
-python app.py
-```
-
-Интерфейс поднимется на **http://localhost:7860**.
-
----
-
-## 🛠 Стек технологий
-
-- **Оркестрация RAG:** LangChain (`langchain-core`, `langchain-qdrant`, `langchain-ollama`, `langchain-text-splitters`)
-- **Эмбеддинги:** `sentence-transformers`, `BAAI/bge-m3`
-- **Реранкер:** cross-encoder `BAAI/bge-reranker-v2-m3`
-- **Векторная БД:** Qdrant Cloud
-- **Инференс LLM:** Ollama
-- **Интерфейс:** Gradio
-- **Оценка качества:** RAGAS (`context_precision`, `context_recall`)
-- **Данные:** UESP.net (Unofficial Elder Scrolls Pages), формат JSONL
+Данные — [UESP](https://en.uesp.net/), выгрузка RoyalCities. Статьи очищены и разбиты на фрагменты. [CC BY-SA 2.5](data/LICENSE.md).
