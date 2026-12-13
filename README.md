@@ -56,7 +56,7 @@ ollama pull qwen2.5:14b-instruct-q4_K_M
 .\.venv\Scripts\python.exe app.py
 ```
 
-Веб-чат доступен по адресу [http://127.0.0.1:7860](http://127.0.0.1:7860). Для Windows-клиента выполните `powershell -ExecutionPolicy Bypass -File .\scripts\setup_companion.ps1` и откройте `Start-Assistant.cmd`.
+Для Windows-клиента выполните `powershell -ExecutionPolicy Bypass -File .\scripts\setup_companion.ps1` и откройте `Start-Assistant.cmd`.
 
 ## Стек
 
