@@ -1,6 +1,6 @@
-<h1 align="center">TES Assistant — RAG-ассистент для Skyrim и Oblivion</h1>
+<h1 align="center">TES Assistant RAG</h1>
 
-Чат-бот ищет ответы на русскоязычные вопросы в англоязычных статьях и таблицах [UESP](https://en.uesp.net/). Он учитывает историю диалога и сопровождает ответ ссылками на источники.
+Question-Answer RAG-чатбот по The Elder Scrolls на статьях [UESP](https://en.uesp.net/). Показывает источники и трассировку ответа в интерфейсе.
 
 ## Как устроен пайплайн
 
